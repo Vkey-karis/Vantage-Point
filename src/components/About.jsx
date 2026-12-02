@@ -1,15 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { User, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../config/siteConfig';
 
 const ABOUT_WHATSAPP_URL =
   `https://wa.me/${WHATSAPP_NUMBER}?text=` +
   encodeURIComponent(
-    "Hi Vantage Point Digital! I'd like to learn more about working with you on a website."
+    "Hi Vantage Point Digital! I'd like to discuss a website for my business."
   );
 
-// [TODO: photo] — Set ABOUT_PHOTO_URL to '/images/about-photo.jpg' once you add your photo to public/images/
+// Set to '/images/about-photo.jpg' once the founder photo is added to public/images/.
 const ABOUT_PHOTO_URL = '';
 
 export default function About() {
@@ -24,33 +24,24 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="rounded-3xl bg-[#112240]/80 border border-white/10 p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-2xl"
+          className="rounded-3xl bg-[#112240]/80 border border-white/10 p-6 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-2xl"
         >
-          {/* Photo / Placeholder */}
-          <div className="md:col-span-4 flex justify-center">
-            {ABOUT_PHOTO_URL ? (
+          {ABOUT_PHOTO_URL && (
+            <div className="md:col-span-4 flex justify-center">
               <img
                 src={ABOUT_PHOTO_URL}
-                alt="Founder of Vantage Point Digital"
+                alt="Victor, founder of Vantage Point Digital"
                 loading="lazy"
                 decoding="async"
                 className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-cover border-2 border-[#D4AF37]/40 shadow-xl"
               />
-            ) : (
-              <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl bg-[#0A192F] border-2 border-dashed border-[#D4AF37]/40 flex flex-col items-center justify-center p-4 text-center">
-                <User className="w-10 h-10 text-[#D4AF37] mb-3" />
-                <span className="text-xs font-mono text-gray-300">
-                  [TODO: photo]
-                </span>
-                <span className="text-[11px] text-gray-400 mt-1">
-                  Add your headshot
-                </span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Bio Copy */}
-          <div className="md:col-span-8 text-center md:text-left">
+          <div
+            className={`${ABOUT_PHOTO_URL ? 'md:col-span-8 text-center md:text-left' : 'md:col-span-12 text-center'} max-w-3xl mx-auto`}
+          >
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
               <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -59,11 +50,15 @@ export default function About() {
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
-              Behind Vantage Point Digital.
+              Meet the founder
             </h2>
 
             <p className="text-gray-300 font-sans text-sm sm:text-base leading-relaxed mb-6">
-              [TODO: 2-3 sentence bio — introduce yourself, your background, and how you help Kenyan businesses get more customers online.]
+              Hi, I'm Victor, the founder of Vantage Point Digital, based in Nairobi. I studied Computer Science at Meru University of Science and Technology, and I've built my skills in modern web development, using tools like Next.js and React, along with the technical SEO that helps a site get found.
+            </p>
+
+            <p className="text-gray-300 font-sans text-sm sm:text-base leading-relaxed mb-6">
+              I started Vantage Point because many great Kenyan businesses are still hard to find online, or have websites that don't reflect how good they really are. I want to change that. I build websites that look professional, load quickly and make it easy for customers to reach you, and I improve existing sites the same way. Every project gets my personal attention, because your business matters to me.
             </p>
 
             <a
