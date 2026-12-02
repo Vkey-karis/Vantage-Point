@@ -40,32 +40,32 @@ export default function Navbar() {
           : 'bg-[#F3F4F6]/80 border-b border-black/5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4 lg:gap-8">
         {/* Brand Logo with Navy Mark on Transparent Background */}
-        <Link to="/" className="flex items-center gap-3 group tracking-wider">
+        <Link to="/" className="flex items-center gap-3 group tracking-wider shrink-0">
           <img
             src="/images/logo-navy.png"
             alt="Vantage Point Digital Logo"
-            className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
           />
-          <div className="flex items-center gap-2">
-            <span className="font-serif font-bold text-lg sm:text-2xl text-[#0A192F] tracking-tight">
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <span className="font-serif font-bold text-lg sm:text-xl xl:text-2xl text-[#0A192F] tracking-tight whitespace-nowrap">
               VANTAGE POINT
             </span>
-            <span className="font-sans font-bold text-[10px] sm:text-xs tracking-widest text-[#D4AF37] px-2 py-0.5 rounded border border-[#D4AF37]/30 bg-[#D4AF37]/10">
+            <span className="font-sans font-bold text-[10px] sm:text-xs tracking-widest text-[#D4AF37] px-2 py-0.5 rounded border border-[#D4AF37]/30 bg-[#D4AF37]/10 whitespace-nowrap">
               DIGITAL
             </span>
           </div>
         </Link>
 
         {/* Center / Navigation Links (Desktop) */}
-        <div className="hidden md:flex items-center space-x-8 lg:space-x-10">
+        <div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
           {navLinks.map((link) =>
             link.href.startsWith('#') || link.href.startsWith('/#') ? (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-xs uppercase tracking-widest text-[#0A192F]/80 hover:text-[#0A192F] font-semibold transition-colors duration-200 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-300"
+                className="text-xs uppercase tracking-widest text-[#0A192F]/80 hover:text-[#0A192F] font-semibold transition-colors duration-200 relative py-1 whitespace-nowrap after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-300"
               >
                 {link.label}
               </a>
@@ -73,7 +73,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.href}
-                className={`text-xs uppercase tracking-widest font-semibold transition-colors duration-200 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-300 ${
+                className={`text-xs uppercase tracking-widest font-semibold transition-colors duration-200 relative py-1 whitespace-nowrap after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-300 ${
                   location.pathname === link.href
                     ? 'text-[#0A192F] after:w-full'
                     : 'text-[#0A192F]/80 hover:text-[#0A192F] after:w-0'
@@ -86,20 +86,20 @@ export default function Navbar() {
         </div>
 
         {/* Far Right Action Button (Desktop) */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden lg:flex items-center shrink-0">
           <a
             href={NAV_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0A192F] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#112240] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0A192F] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#112240] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4 text-[#25D366]" />
+            <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
             <span>Chat on WhatsApp</span>
           </a>
         </div>
 
         {/* Mobile Hamburger Button */}
-        <div className="md:hidden flex items-center">
+        <div className="lg:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#0A192F] hover:text-[#D4AF37] focus-visible:ring-2 focus-visible:ring-[#D4AF37] transition-colors"
@@ -113,7 +113,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#F3F4F6] border-b border-black/10 px-6 py-6 space-y-4 shadow-xl animate-fadeIn">
+        <div className="lg:hidden bg-[#F3F4F6] border-b border-black/10 px-6 py-6 space-y-4 shadow-xl animate-fadeIn">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) =>
               link.href.startsWith('#') || link.href.startsWith('/#') ? (

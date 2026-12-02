@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-02T08:38:20.916Z",
+  "generatedAt": "2026-12-02T08:42:54.276Z",
   "summary": {
-    "total": 1,
-    "ok": 1,
+    "total": 4,
+    "ok": 4,
     "failed": 0,
     "avgScore": 95
   },
   "routes": [
     {
       "route": "/",
-      "ms": 14557,
+      "ms": 5420,
       "score": 100,
       "passed": [
         "Has <title>",
@@ -26,7 +26,7 @@
     },
     {
       "route": "/blog",
-      "ms": 8190,
+      "ms": 7836,
       "score": 100,
       "passed": [
         "Has <title>",
@@ -43,7 +43,7 @@
     },
     {
       "route": "/blog/how-much-does-a-professional-website-cost-in-kenya-in-2026",
-      "ms": 10350,
+      "ms": 8279,
       "score": 80,
       "passed": [
         "Has <title>",
@@ -61,7 +61,7 @@
     },
     {
       "route": "/services-pricing",
-      "ms": 4980,
+      "ms": 2181,
       "score": 100,
       "passed": [
         "Has <title>",
