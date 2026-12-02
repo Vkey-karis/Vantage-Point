@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 
-export default function Navbar({ onOpenAudit }) {
+const NAV_WHATSAPP_URL =
+  'https://wa.me/254758850766?text=' +
+  encodeURIComponent(
+    "Hi Vantage Point Digital! I'd like to discuss a website for my business."
+  );
+
+export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -81,21 +87,24 @@ export default function Navbar({ onOpenAudit }) {
 
         {/* Far Right Action Button (Desktop) */}
         <div className="hidden md:flex items-center">
-          <button
-            onClick={onOpenAudit}
+          <a
+            href={NAV_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0A192F] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#112240] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
           >
-            <span>Get a Free Audit</span>
-            <ArrowUpRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-          </button>
+            <MessageCircle className="w-4 h-4 text-[#25D366]" />
+            <span>Chat on WhatsApp</span>
+          </a>
         </div>
 
         {/* Mobile Hamburger Button */}
         <div className="md:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#0A192F] hover:text-[#D4AF37] focus:outline-none transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#0A192F] hover:text-[#D4AF37] focus-visible:ring-2 focus-visible:ring-[#D4AF37] transition-colors"
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -129,16 +138,16 @@ export default function Navbar({ onOpenAudit }) {
             )}
           </div>
           <div className="pt-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAudit();
-              }}
+            <a
+              href={NAV_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0A192F] text-white text-xs uppercase tracking-widest font-semibold shadow-md active:scale-95 transition-all"
             >
-              <span>Get a Free Audit</span>
-              <ArrowUpRight className="w-4 h-4 text-[#D4AF37]" />
-            </button>
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
         </div>
       )}

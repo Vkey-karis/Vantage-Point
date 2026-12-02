@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { client, urlFor } from '../lib/sanityClient';
 import { PortableText } from '@portabletext/react';
 import { Calendar, ArrowLeft, User, Clock, MessageCircle, Share2 } from 'lucide-react';
+import SeoHead from '../components/SeoHead';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -269,6 +270,13 @@ export default function SinglePost() {
 
   return (
     <article id="top" className="min-h-screen bg-[#0A192F] text-white pt-28 pb-32">
+      <SeoHead
+        title={`${post.seo?.metaTitle || post.title} | Vantage Point Digital`}
+        description={post.seo?.metaDescription || post.excerpt || 'Read this article on The Vantage Point Journal.'}
+        path={`/blog/${cleanSlug}`}
+        image={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).fit('crop').url() : undefined}
+        type="article"
+      />
       <div className="max-w-4xl mx-auto px-6 sm:px-8">
 
         {/* Back Link */}
@@ -433,11 +441,11 @@ export default function SinglePost() {
             <p className="text-xs uppercase tracking-widest text-[#D4AF37] font-sans font-semibold mb-1">
               Got questions from this article?
             </p>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
               Let's start a conversation.
-            </h3>
+            </h2>
             <p className="text-gray-400 font-sans text-sm mt-2 leading-relaxed">
-              Send us a message on WhatsApp — we typically reply within the hour.
+              Send a message on WhatsApp — I typically reply within the hour.
             </p>
           </div>
           <a
@@ -478,6 +486,8 @@ export default function SinglePost() {
                         <img
                           src={urlFor(r.mainImage).width(600).height(320).url()}
                           alt={r.mainImage.alt || r.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
@@ -494,7 +504,7 @@ export default function SinglePost() {
                     {/* Text */}
                     <div className="p-5">
                       {r.publishedAt && (
-                        <p className="text-[10px] text-gray-500 font-sans mb-1">
+                        <p className="text-[10px] text-gray-400 font-sans mb-1">
                           {new Date(r.publishedAt).toLocaleDateString('en-US', {
                             year: 'numeric',
                             month: 'short',
@@ -502,9 +512,9 @@ export default function SinglePost() {
                           })}
                         </p>
                       )}
-                      <h4 className="font-serif text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors line-clamp-2">
+                      <h3 className="font-serif text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors line-clamp-2">
                         {r.title}
-                      </h4>
+                      </h3>
                     </div>
                   </Link>
                 );

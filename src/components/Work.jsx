@@ -12,12 +12,12 @@ export default function Work() {
       type: 'Restaurant',
       url: 'https://hoteltemplate254.netlify.app/',
       image: '/images/demo-restaurant.png',
-      alt: 'Maison Étoile Atelier luxury restaurant website demo',
+      alt: 'Maison Étoile Atelier restaurant website demo',
       categoryLabels: ['WEB DESIGN', 'DEVELOPMENT', 'WHATSAPP INTEGRATION'],
       filterCategory: 'WEB DESIGN',
-      keyResult: '+215% Online Reservations',
+      keyResult: 'Concept project: restaurant site with WhatsApp booking flow',
       description:
-        'An editorial culinary digital experience with real-time reservation synchronization, custom tasting menu configuration, and sub-second load times.',
+        'A restaurant website with an easy table booking flow, menu showcase, and fast mobile loading.',
       frameType: 'monitor',
       urlDisplay: 'hoteltemplate254.netlify.app',
     },
@@ -27,12 +27,12 @@ export default function Work() {
       type: 'Signage & Branding',
       url: 'https://plugwasigns-o58v.vercel.app/',
       image: '/images/plugwasigns.png',
-      alt: 'Plugwa Signs & Branding professional signage company website',
+      alt: 'Plugwa Signs & Branding business website',
       categoryLabels: ['WEB DESIGN', 'BRANDING', 'LEAD GENERATION'],
       filterCategory: 'WEB DESIGN',
-      keyResult: 'Premium Brand Presence Online',
+      keyResult: 'Concept project: signage portfolio with service inquiry flow',
       description:
-        'A bold, conversion-focused website for a leading Kenyan signage and branding company — showcasing their portfolio, services, and driving client inquiries.',
+        'A clean business website for a Kenyan signage and branding company, showing their past work, services, and WhatsApp contact.',
       frameType: 'monitor',
       urlDisplay: 'plugwasigns-o58v.vercel.app',
     },
@@ -42,12 +42,12 @@ export default function Work() {
       type: 'E-Commerce',
       url: 'https://e-commercedemovantage.netlify.app/',
       image: '/images/demo-kinetics.png',
-      alt: 'Kinetics Haute Activewear mobile e-commerce shopping platform demo',
+      alt: 'Kinetics Haute Activewear mobile store demo',
       categoryLabels: ['E-COMMERCE', 'UI/UX', 'M-PESA INTEGRATION'],
       filterCategory: 'E-COMMERCE',
-      keyResult: '+3.2% Mobile Conversion Lift',
+      keyResult: 'Concept project: mobile-first store with cart & checkout flow',
       description:
-        'Modern, high-fashion shopping platform featuring smooth gesture navigation, instant bag checkout, and dynamic looksbook styling.',
+        'A mobile-friendly online store with easy browsing, a shopping bag, and a smooth checkout flow.',
       frameType: 'phone',
       urlDisplay: 'e-commercedemovantage.netlify.app',
     },
@@ -57,12 +57,12 @@ export default function Work() {
       type: 'Corporate / Events',
       url: 'https://dyelevents.netlify.app/',
       image: '/images/demo-dyel.png',
-      alt: 'Dyel Events corporate event planning and production platform demo',
+      alt: 'Dyel Events corporate event website demo',
       categoryLabels: ['CORPORATE', 'UI/UX', 'LEAD GENERATION'],
       filterCategory: 'CORPORATE',
-      keyResult: '+140% Lead Form Submissions',
+      keyResult: 'Concept project: event planning site with multi-step booking form',
       description:
-        'A clean, high-trust corporate event platform with interactive portfolio filtering and a comprehensive multi-step booking inquiry system.',
+        'An event planning website with a filterable photo gallery and a step-by-step booking inquiry form.',
       frameType: 'laptop',
       urlDisplay: 'dyelevents.netlify.app',
     },
@@ -90,7 +90,7 @@ export default function Work() {
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-              Award-winning digital craft.
+              Selected web design projects.
             </h2>
           </div>
 
@@ -100,7 +100,7 @@ export default function Work() {
               <button
                 key={tab}
                 onClick={() => setActiveFilter(tab)}
-                className={`px-4 py-2 rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 ${
+                className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 ${
                   activeFilter === tab
                     ? 'bg-[#D4AF37] text-[#0A192F] shadow-[0_0_15px_rgba(212,175,55,0.3)]'
                     : 'bg-[#112240] text-gray-300 hover:text-white border border-white/5'
@@ -150,10 +150,10 @@ export default function Work() {
                         {project.description}
                       </p>
 
-                      {/* Key Result Banner */}
+                      {/* Project Focus Banner */}
                       <div className="inline-block p-3.5 rounded-xl bg-[#0A192F] border border-[#D4AF37]/30 mb-8 w-full sm:w-auto">
                         <span className="text-[11px] text-gray-400 uppercase tracking-widest block font-medium">
-                          KEY RESULT
+                          PROJECT SCOPE
                         </span>
                         <span className="text-base font-bold text-[#D4AF37] mt-0.5 block">
                           {project.keyResult}
@@ -177,12 +177,12 @@ export default function Work() {
                     <div className="pt-4 border-t border-white/5 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-semibold uppercase tracking-widest text-gray-300 group-hover:text-[#D4AF37] transition-colors duration-300">
-                          EXPLORE CASE STUDY
+                          VIEW LIVE DEMO
                         </span>
                         <ArrowUpRight className="w-4 h-4 text-gray-300 group-hover:text-[#D4AF37] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
                       </div>
                       <span className="text-[11px] text-gray-400 font-mono flex items-center gap-1 group-hover:text-gray-300 transition-colors">
-                        <span>Live Preview</span>
+                        <span>Concept Demo</span>
                         <ExternalLink className="w-3 h-3 text-[#D4AF37]" />
                       </span>
                     </div>
@@ -210,6 +210,8 @@ export default function Work() {
                           <img
                             src={project.image}
                             alt={project.alt}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-auto max-h-[300px] object-cover filter drop-shadow-md group-hover:scale-105 transition-transform duration-500"
                             onError={(e) => {
                               e.currentTarget.src = '/images/hero-monitor.png';
@@ -228,6 +230,8 @@ export default function Work() {
                           <img
                             src={project.image}
                             alt={project.alt}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-auto max-h-[310px] object-cover group-hover:scale-105 transition-transform duration-500"
                             onError={(e) => {
                               e.currentTarget.src = '/images/hero-phone.png';
@@ -256,6 +260,8 @@ export default function Work() {
                           <img
                             src={project.image}
                             alt={project.alt}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-auto max-h-[290px] object-cover filter drop-shadow-md group-hover:scale-105 transition-transform duration-500"
                             onError={(e) => {
                               e.currentTarget.src = '/images/hero-tablet.png';

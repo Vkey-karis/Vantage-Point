@@ -5,6 +5,10 @@ import Work from '../components/Work';
 import Services from '../components/Services';
 import Process from '../components/Process';
 import Pricing from '../components/Pricing';
+import About from '../components/About';
+import Testimonials from '../components/Testimonials';
+import ContactSection from '../components/ContactSection';
+import SeoHead from '../components/SeoHead';
 
 export default function Home({ onOpenAudit }) {
   useEffect(() => {
@@ -16,6 +20,11 @@ export default function Home({ onOpenAudit }) {
 
   return (
     <main>
+      <SeoHead
+        title="Vantage Point Digital | Websites That Bring You More Customers"
+        description="Web design, Google ranking, and WhatsApp-ready contact built for Kenyan businesses that want more calls, messages, and sales."
+        path="/"
+      />
       {/* Hero Section (Light Theme #F3F4F6) with tight cohesive device cluster */}
       <Hero onOpenAudit={onOpenAudit} />
 
@@ -33,6 +42,15 @@ export default function Home({ onOpenAudit }) {
 
       {/* Pricing Tiers: Uniform height cards with bottom-pinned CTA */}
       <Pricing onOpenAudit={onOpenAudit} />
+
+      {/* About Section (Placeholder until photo & bio are filled) */}
+      <About />
+
+      {/* What Clients Say (Hidden until real testimonials are filled) */}
+      <Testimonials />
+
+      {/* Simple Contact Form with WhatsApp Fallback */}
+      <ContactSection />
     </main>
   );
 }

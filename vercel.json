@@ -2,7 +2,7 @@
   "outputDirectory": "dist-prerendered",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

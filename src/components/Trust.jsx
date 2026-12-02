@@ -7,17 +7,17 @@ export default function Trust() {
     {
       icon: Target,
       title: 'Attract & Convert',
-      description: 'Human-centric UX engineering that turns passive browsers into committed clients.',
+      description: 'Clear, easy-to-use pages that turn website visitors into WhatsApp inquiries.',
     },
     {
       icon: Search,
       title: 'Rank On Google',
-      description: 'Algorithmic technical SEO and schema structures built into the source code.',
+      description: 'Google-friendly page structure and local search setup built in from day one.',
     },
     {
       icon: TrendingUp,
-      title: 'Drive Real Revenue',
-      description: 'Measurable pipeline velocity and bottom-line impact, not just vanity metrics.',
+      title: 'Bring Real Inquiries',
+      description: 'Focused on real phone calls, WhatsApp messages, and customer bookings.',
     },
   ];
 
@@ -37,6 +37,8 @@ export default function Trust() {
           <img
             src="/images/logo-white.png"
             alt="Vantage Point Digital Icon"
+            loading="lazy"
+            decoding="async"
             className="w-5 h-auto object-contain opacity-90"
           />
           <span className="w-4 h-[1.5px] bg-[#D4AF37]" />
@@ -65,9 +67,9 @@ export default function Trust() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mt-6 text-base sm:text-lg lg:text-xl text-gray-300 font-sans max-w-2xl mx-auto leading-relaxed"
         >
-          We look at your business from a higher vantage point. We don&apos;t just make you look good; we
-          build digital experiences designed to attract customers, rank on Google, and drive real
-          revenue.
+          I look at your business from a higher vantage point. I don&apos;t just make you look good; I
+          build websites designed to attract customers, rank on Google, and bring you real
+          inquiries.
         </motion.p>
 
         {/* Three Value Pillars */}

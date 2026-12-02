@@ -77,7 +77,7 @@ export default function AuditModal({ isOpen, onClose }) {
                   Request Your Free Audit
                 </h3>
                 <p className="text-gray-300 text-xs sm:text-sm mt-1">
-                  We analyze your speed, SEO authority, and conversion bottlenecks, then deliver a tailored video teardown.
+                  I review your speed, SEO setup, and conversion flow, then send you a tailored video teardown.
                 </p>
               </div>
 
@@ -153,7 +153,7 @@ export default function AuditModal({ isOpen, onClose }) {
                 {/* Divider */}
                 <div className="flex items-center gap-3 py-1">
                   <div className="flex-1 h-px bg-white/10" />
-                  <span className="text-[11px] text-gray-500 uppercase tracking-widest">or reach us directly</span>
+                  <span className="text-[11px] text-gray-500 uppercase tracking-widest">or reach me directly</span>
                   <div className="flex-1 h-px bg-white/10" />
                 </div>
 
@@ -164,7 +164,7 @@ export default function AuditModal({ isOpen, onClose }) {
                     className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0A192F] border border-white/10 hover:border-[#D4AF37]/50 text-white text-xs font-semibold tracking-wide transition-all duration-200 group"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#D4AF37] group-hover:scale-110 transition-transform" />
-                    <span>Call Us</span>
+                    <span>Call Me</span>
                   </a>
                   <a
                     href={WHATSAPP_URL}
@@ -192,10 +192,10 @@ export default function AuditModal({ isOpen, onClose }) {
                 Audit Request Confirmed
               </h3>
               <p className="text-gray-300 text-sm max-w-sm mx-auto leading-relaxed">
-                Thank you, <span className="text-[#D4AF37] font-semibold">{formData.name}</span>. Our senior technical director is personally reviewing <span className="text-white underline">{formData.website}</span>.
+                Thank you, <span className="text-[#D4AF37] font-semibold">{formData.name}</span>. I am personally reviewing <span className="text-white underline">{formData.website}</span>.
               </p>
               <p className="text-gray-400 text-xs">
-                You can also reach us directly at{' '}
+                You can also reach me directly at{' '}
                 <a href={CALL_URL} className="text-[#D4AF37] hover:underline font-mono">{PHONE}</a>
               </p>
               <div className="pt-4 flex items-center justify-center gap-3">

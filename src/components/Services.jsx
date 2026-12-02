@@ -15,7 +15,7 @@ export default function Services() {
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-6 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
-              OUR EXPERTISE
+              WHAT I DO
             </span>
           </div>
 
@@ -24,8 +24,8 @@ export default function Services() {
           </h2>
 
           <p className="mt-5 text-gray-400 font-sans text-base sm:text-lg leading-relaxed">
-            We merge bespoke design engineering with performance-driven marketing to craft websites
-            that don&apos;t just look spectacular—they scale revenue.
+            I combine clean web design with practical Google SEO and marketing to build websites
+            that don&apos;t just look good—they bring in real customer inquiries.
           </p>
         </div>
 
@@ -54,24 +54,24 @@ export default function Services() {
               </h3>
 
               <p className="text-gray-300 font-sans text-base leading-relaxed max-w-xl mb-8">
-                Bespoke, high-performance web applications built from scratch. We engineer clean,
-                responsive digital flagships with Framer Motion animations, lightning-quick load speeds,
-                and seamless mobile fidelity.
+                Custom, fast websites built from scratch. I build clean,
+                responsive sites with smooth animations, quick load speeds,
+                and reliable mobile performance.
               </p>
 
               {/* Feature Chips */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
                 <div className="flex items-center gap-2 text-xs text-gray-300 bg-[#0A192F]/60 px-3 py-2 rounded-lg border border-white/5">
                   <Code className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  <span>Custom React / Next.js</span>
+                  <span>Custom Mobile-Friendly Code</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-300 bg-[#0A192F]/60 px-3 py-2 rounded-lg border border-white/5">
                   <Zap className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  <span>Sub-second Load Times</span>
+                  <span>Fast Loading Pages</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-300 bg-[#0A192F]/60 px-3 py-2 rounded-lg border border-white/5">
                   <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  <span>Bespoke Design System</span>
+                  <span>Tailored Brand Design</span>
                 </div>
               </div>
             </div>
@@ -100,21 +100,21 @@ export default function Services() {
               </h3>
 
               <p className="text-gray-300 font-sans text-sm leading-relaxed mb-6">
-                Dominating search engines through rigorous technical audits, semantic schema, and high-intent keyword takeover.
+                Technical SEO setup, structured data, and local keyword optimization so customers find your business on Google.
               </p>
 
               <div className="space-y-2 mb-6">
                 <div className="text-xs text-gray-400 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                  <span>Core Web Vitals Perfection</span>
+                  <span>Fast load times, tested with Lighthouse</span>
                 </div>
                 <div className="text-xs text-gray-400 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                  <span>Editorial Content Silos</span>
+                  <span>Clear Service &amp; Blog Pages</span>
                 </div>
                 <div className="text-xs text-gray-400 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                  <span>Local &amp; Global Authority</span>
+                  <span>Google Maps &amp; Local Search</span>
                 </div>
               </div>
             </div>
@@ -146,17 +146,17 @@ export default function Services() {
               </h3>
 
               <p className="text-gray-300 font-sans text-sm leading-relaxed mb-6">
-                High-converting paid acquisition across Google Search, Meta, and LinkedIn with continuous multi-variant creative testing and laser-targeted attribution modeling.
+                Targeted Google, Facebook, and Instagram ads designed to bring you phone calls, WhatsApp messages, and store visits.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
                 <div className="flex items-center gap-2 text-xs text-gray-300 bg-[#0A192F]/60 px-3 py-2 rounded-lg border border-white/5">
                   <BarChart3 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  <span>3.8x Avg Return On Ad Spend</span>
+                  <span>Clear Cost-Per-Lead Tracking</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-300 bg-[#0A192F]/60 px-3 py-2 rounded-lg border border-white/5">
                   <Target className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  <span>Full-Funnel Retargeting</span>
+                  <span>Follow-Up Retargeting Ads</span>
                 </div>
               </div>
             </div>
@@ -188,17 +188,17 @@ export default function Services() {
               </h3>
 
               <p className="text-gray-300 font-sans text-sm leading-relaxed mb-6">
-                We position your brand as the undeniable authority in your category. Complete visual identities, typography guidelines, and tone-of-voice that command premium pricing.
+                I help your business stand out with a clear, trustworthy look. Complete visual identities, typography guidelines, and messaging that build customer confidence.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
                 <div className="flex items-center gap-2 text-xs text-gray-300 bg-[#0A192F]/60 px-3 py-2 rounded-lg border border-white/5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                  <span>Category Positioning</span>
+                  <span>Clear Brand Messaging</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-gray-300 bg-[#0A192F]/60 px-3 py-2 rounded-lg border border-white/5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                  <span>Design Systems &amp; Assets</span>
+                  <span>Logos, Colours &amp; Brand Kit</span>
                 </div>
               </div>
             </div>

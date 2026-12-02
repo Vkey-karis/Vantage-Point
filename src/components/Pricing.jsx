@@ -1,59 +1,66 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check, Sparkles, ArrowRight, Calculator } from 'lucide-react';
+import { Check, Sparkles, ArrowRight, Calculator, MessageCircle } from 'lucide-react';
 
-export default function Pricing({ onOpenAudit }) {
+const WHATSAPP_PHONE = '254758850766';
+
+function getPlanWhatsAppUrl(planName, price) {
+  const message = `Hi Vantage Point Digital! I'm interested in the ${planName} plan (${price}) and would like to discuss getting a website for my business.`;
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+}
+
+export default function Pricing() {
   const plans = [
     {
       name: 'Starter',
       price: 'KSh 25,000',
       currencyCode: 'KES',
-      tagline: 'Ideal for emerging brands ready to establish a dominant online presence.',
+      tagline: 'Ideal for small businesses ready to get online and start receiving inquiries.',
       isPopular: false,
       features: [
-        'Bespoke 5-Page Responsive Experience',
-        'Custom Tailwind & Framer Motion UI',
-        'Sub-second Core Web Vitals Optimization',
-        'Technical On-Page SEO Architecture',
-        'Modern CMS Integration (Sanity / Strapi)',
-        '30-Day Post-Launch Support & Warranty',
+        'Up to 5 mobile-friendly pages (Home, About, Services, Work, Contact)',
+        'Clean custom design with smooth page transitions',
+        'Fast load times, tested with Google Lighthouse',
+        'Basic Google SEO setup (page titles, descriptions, sitemap)',
+        'Easy-to-update blog or content editor (Sanity CMS)',
+        'WhatsApp contact buttons + 30 days of post-launch support',
       ],
-      buttonText: 'Select Starter',
+      buttonText: 'Chat on WhatsApp',
     },
     {
       name: 'Business',
       price: 'KSh 40,000',
       currencyCode: 'KES',
-      tagline: 'Engineered for scaling businesses demanding high conversion & elite design.',
+      tagline: 'Built for growing businesses that want more inquiries from Google and WhatsApp.',
       isPopular: true,
       features: [
-        'Up to 15 Custom Editorial Pages & Flows',
-        'Advanced Interactive 3D & Framer Animations',
-        'Complete Technical & Content SEO Strategy',
-        'Dynamic Headless CMS with Workflows',
-        'High-Converting Funnels & CRM Integration',
-        'A/B Testing & Conversion Optimization',
-        '60-Day Priority Engineering Support',
+        'Up to 15 custom pages (services, portfolio, FAQs, blog)',
+        'Custom interactive sections and smooth scroll animations',
+        'On-page SEO for your key services and local area',
+        'Sanity CMS setup so you can edit text, photos, and posts yourself',
+        'Lead capture forms connected to your email and WhatsApp',
+        'Google Analytics & Search Console setup to track visitors',
+        '60 days of priority post-launch support and updates',
       ],
-      buttonText: 'Start Business Plan',
+      buttonText: 'Chat on WhatsApp',
     },
     {
       name: 'Professional',
       price: 'KSh 60,000',
       currencyCode: 'KES',
-      tagline: 'Comprehensive enterprise-grade digital flagship and growth engine.',
+      tagline: 'Complete website and brand package for established businesses.',
       isPopular: false,
       features: [
-        'Unlimited Bespoke Pages & Custom Modules',
-        'Complete Category-Dominant Brand Identity',
-        'Enterprise Organic SEO & Keyword Takeover',
-        'Custom Design System & React UI Library',
-        'Multi-Language & Geo-Targeting Readiness',
-        'Dedicated Technical Lead & Private Slack',
-        '90-Day Continuous Growth & Optimization',
+        'Custom multi-page site with tailored sections and booking or quote tools',
+        'Consistent brand styling (logo usage, colours, fonts, and layout)',
+        'Technical SEO, structured data, and Google Business Profile setup',
+        'Reusable page components for fast future expansion',
+        'M-Pesa / card payment or booking integration (where needed)',
+        'Direct WhatsApp & phone support with the developer',
+        '90 days of post-launch support, backups, and speed checks',
       ],
-      buttonText: 'Inquire Professional',
+      buttonText: 'Chat on WhatsApp',
     },
   ];
 
@@ -78,7 +85,7 @@ export default function Pricing({ onOpenAudit }) {
           </h2>
 
           <p className="mt-4 text-gray-400 font-sans text-base sm:text-lg">
-            Transparent investment tiers tailored to fuel aggressive market leadership with zero hidden costs.
+            Clear, fixed packages with no hidden fees.
           </p>
         </div>
 
@@ -139,17 +146,19 @@ export default function Pricing({ onOpenAudit }) {
 
               {/* Action Button: mt-auto guarantees it is stuck to the absolute bottom */}
               <div className="mt-auto pt-6 border-t border-white/5 w-full">
-                <button
-                  onClick={onOpenAudit}
+                <a
+                  href={getPlanWhatsAppUrl(plan.name, plan.price)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`w-full group py-4 px-6 rounded-xl font-sans text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 transition-all duration-300 shadow-md ${
                     plan.isPopular
                       ? 'bg-[#D4AF37] text-[#0A192F] hover:bg-[#c49f2c] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]'
                       : 'bg-[#0A192F] text-white border border-white/10 hover:border-[#D4AF37] hover:bg-[#0f2142]'
                   }`}
                 >
+                  <MessageCircle className={`w-4 h-4 ${plan.isPopular ? 'text-[#0A192F]' : 'text-[#25D366]'}`} />
                   <span>{plan.buttonText}</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </button>
+                </a>
               </div>
             </motion.div>
           ))}
@@ -170,7 +179,7 @@ export default function Pricing({ onOpenAudit }) {
               Need individual services or custom ongoing retainers?
             </h3>
             <p className="mt-2 text-gray-300 font-sans text-sm sm:text-base leading-relaxed">
-              Explore our complete 8-category Kenyan market service catalogue or use our interactive cost calculator to model your setup vs. monthly investments with instant WhatsApp negotiation.
+              Explore the complete 8-category Kenyan market service catalogue or use the interactive cost calculator to model your setup vs. monthly investments with instant WhatsApp negotiation.
             </p>
           </div>
 
@@ -189,13 +198,15 @@ export default function Pricing({ onOpenAudit }) {
         {/* Custom enterprise note */}
         <div className="mt-16 text-center">
           <p className="text-sm text-gray-400">
-            Need custom enterprise SLA or multi-brand architecture?{' '}
-            <button
-              onClick={onOpenAudit}
-              className="text-[#D4AF37] hover:underline font-semibold ml-1 cursor-pointer"
+            Need a custom setup or have questions about which plan fits?{' '}
+            <a
+              href={`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("Hi Vantage Point Digital! I'd like help choosing the right website plan for my business.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#D4AF37] hover:underline font-semibold ml-1"
             >
-              Contact our solutions team ↗
-            </button>
+              Chat with me on WhatsApp ↗
+            </a>
           </p>
         </div>
       </div>

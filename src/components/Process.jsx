@@ -6,26 +6,26 @@ export default function Process() {
   const steps = [
     {
       step: '01',
-      title: 'Strategic Architecture & Research',
-      subtitle: 'Data-Backed Foundation',
+      title: 'Planning & Research',
+      subtitle: 'Clear Plan',
       description:
-        'We dissect your market, user psychographics, and competitor vulnerabilities to build an architectural roadmap tailored directly to revenue generation.',
+        'I study your market, customer habits, and competitors to build a clear website plan focused on bringing you inquiries.',
       icon: Compass,
     },
     {
       step: '02',
-      title: 'Bespoke Engineering & Motion Craft',
-      subtitle: 'Award-Winning Execution',
+      title: 'Custom Build & Smooth Motion',
+      subtitle: 'Careful Execution',
       description:
-        'We engineer your platform with production React, Framer Motion micro-interactions, and custom Tailwind styling. No templates, no generic code.',
+        'I build your website with React, Framer Motion animations, and custom Tailwind styling. No templates, no generic code.',
       icon: Palette,
     },
     {
       step: '03',
-      title: 'Launch, SEO Dominance & Hypercare',
-      subtitle: 'Continuous Growth Engine',
+      title: 'Launch, Technical SEO Setup & Support',
+      subtitle: 'Launch & Ongoing Support',
       description:
-        'We execute rigorous pre-launch audits, deploy technical schema, and provide 30-90 days of dedicated engineering hypercare to guarantee velocity.',
+        'I check your site speed and Google setup before launch, then stay available for 30-90 days of support.',
       icon: Rocket,
     },
   ];
@@ -37,17 +37,17 @@ export default function Process() {
           <div className="inline-flex items-center gap-2 mb-4 justify-center">
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
-              OUR PROCESS
+              HOW IT WORKS
             </span>
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-            How we bring visionary digital products to life.
+            How I take your website from idea to launch.
           </h2>
 
           <p className="mt-4 text-gray-400 font-sans text-base sm:text-lg">
-            A disciplined, three-stage delivery framework engineered for speed, distinction, and undeniable market traction.
+            A simple three-step process to get your business online fast and bring in customers.
           </p>
         </div>
 

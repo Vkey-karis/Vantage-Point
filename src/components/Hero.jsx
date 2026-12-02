@@ -1,8 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Sparkles, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Sparkles, ShieldCheck, MessageCircle } from 'lucide-react';
+import { AVAILABILITY_STATUS } from '../config/siteConfig';
 
-export default function Hero({ onOpenAudit }) {
+const HERO_WHATSAPP_URL =
+  'https://wa.me/254758850766?text=' +
+  encodeURIComponent(
+    "Hi Vantage Point Digital! I'd like a website that brings my business more customers."
+  );
+
+export default function Hero() {
   return (
     <section className="relative min-h-screen bg-[#F3F4F6] text-[#0A192F] pt-28 pb-16 lg:pt-36 lg:pb-24 flex items-center overflow-hidden">
       {/* Subtle architectural background accents */}
@@ -42,9 +49,9 @@ export default function Hero({ onOpenAudit }) {
 
             {/* Headline */}
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-[#0A192F] leading-[1.08] tracking-tight mb-6">
-              A Premium Digital Agency for{' '}
+              Websites that bring you{' '}
               <span className="italic font-normal text-[#0A192F] relative inline-block">
-                Ambitious
+                more
                 <svg
                   className="absolute -bottom-2 left-0 w-full text-[#D4AF37]/60"
                   viewBox="0 0 100 12"
@@ -60,52 +67,55 @@ export default function Hero({ onOpenAudit }) {
                   />
                 </svg>
               </span>{' '}
-              Businesses.
+              customers.
             </h1>
 
-            {/* Subheadline (Widened to max-w-lg for natural 2-line flow) */}
+            {/* Subheadline */}
             <p className="font-sans text-base sm:text-lg text-gray-600 max-w-lg leading-relaxed mb-8">
-              We build high-converting websites, strategic SEO, and digital experiences that elevate
-              your brand.
+              Web design, Google ranking, and WhatsApp-ready contact built for Kenyan businesses
+              that want more calls, messages, and sales.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
               <a
-                href="#work"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#0A192F] text-white font-sans text-sm uppercase tracking-widest font-semibold hover:bg-[#112240] shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 text-center"
+                href={HERO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#0A192F] text-white font-sans text-sm uppercase tracking-widest font-semibold hover:bg-[#112240] shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 text-center"
               >
-                <span>View Our Work</span>
-                <ArrowUpRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
+                <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                <span>Chat on WhatsApp</span>
               </a>
 
-              <button
-                onClick={onOpenAudit}
+              <a
+                href="#work"
                 className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-[#0A192F]/20 text-[#0A192F] font-sans text-sm uppercase tracking-widest font-semibold hover:border-[#D4AF37] hover:bg-[#FAF9F6] shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 text-center"
               >
-                <span>Free Strategy Call</span>
-              </button>
+                <span>View My Work</span>
+                <ArrowUpRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
+              </a>
             </div>
 
             {/* Trust Proof Badges */}
-            <div className="mt-12 pt-8 border-t border-black/10 flex flex-wrap items-center gap-6 sm:gap-10 text-xs text-gray-500 font-medium">
+            <div className="mt-12 pt-8 border-t border-black/10 flex flex-wrap items-center gap-4 sm:gap-10 text-xs text-gray-600 font-medium">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-                <span>Bespoke Engineering</span>
+                <span>Custom Built</span>
               </div>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                <span>Conversion Focused</span>
+                <span>WhatsApp-Ready</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>Available Q1 / Q2 Projects</span>
+                <span>{AVAILABILITY_STATUS}</span>
               </div>
             </div>
           </motion.div>
 
           {/* Right Column: Device Mockups Container */}
-          <div className="w-full h-[500px] lg:h-[600px] relative flex justify-center items-center">
+          <div className="w-full h-[360px] sm:h-[460px] lg:h-[600px] relative flex justify-center items-center">
             {/* Ambient Backlight Glow */}
             <div className="absolute w-[80%] h-[80%] bg-gradient-to-tr from-[#D4AF37]/15 via-[#0A192F]/5 to-transparent rounded-full filter blur-2xl pointer-events-none" />
 
@@ -126,7 +136,9 @@ export default function Hero({ onOpenAudit }) {
                 <div className="relative group">
                   <img
                     src="/images/hero-tablet.png"
-                    alt="Vantage Point Digital - Tablet interface showcase featuring responsive digital agency portfolio"
+                    alt="Website design displayed on a tablet screen"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-auto object-contain filter drop-shadow-[0_15px_25px_rgba(10,25,47,0.25)]"
                     onError={(e) => {
                       e.currentTarget.src =
@@ -156,7 +168,9 @@ export default function Hero({ onOpenAudit }) {
                 <div className="relative group">
                   <img
                     src="/images/hero-monitor.png"
-                    alt="Vantage Point Digital - Desktop monitor showcase of high-end restaurant web application"
+                    alt="Restaurant website demo displayed on a desktop monitor"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(10,25,47,0.2)]"
                     onError={(e) => {
                       e.currentTarget.src =
@@ -186,7 +200,9 @@ export default function Hero({ onOpenAudit }) {
                 <div className="relative group">
                   <img
                     src="/images/hero-phone.png"
-                    alt="Vantage Point Digital - Mobile device mockup displaying modern high-converting shopping application"
+                    alt="Online store demo displayed on a mobile phone"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-auto object-contain filter drop-shadow-[0_20px_30px_rgba(10,25,47,0.3)]"
                     onError={(e) => {
                       e.currentTarget.src =

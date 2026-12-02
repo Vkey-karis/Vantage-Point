@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { client, urlFor } from '../lib/sanityClient';
 import { Calendar, ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
+import SeoHead from '../components/SeoHead';
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
@@ -55,6 +56,11 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-[#0A192F] text-white pt-28 pb-24">
+      <SeoHead
+        title="The Vantage Point Journal | Web Design & SEO Guides for Kenyan Businesses"
+        description="Practical guides on website costs, Google ranking, and digital growth for Kenyan businesses."
+        path="/blog"
+      />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Editorial Section Header */}
         <div className="max-w-3xl mb-16">
@@ -98,7 +104,7 @@ export default function Blog() {
             <div className="w-16 h-16 rounded-full bg-[#0A192F] border border-[#D4AF37]/40 flex items-center justify-center mx-auto mb-4 text-[#D4AF37]">
               <BookOpen className="w-7 h-7" />
             </div>
-            <h3 className="font-serif text-2xl font-bold text-white mb-2">No Articles Published Yet</h3>
+            <h2 className="font-serif text-2xl font-bold text-white mb-2">No Articles Published Yet</h2>
             <p className="text-gray-400 text-sm mb-6 leading-relaxed">
               Open your Sanity Studio at <code className="text-[#D4AF37]">http://localhost:3333</code> or create your first post in the studio to see it appear live here.
             </p>
@@ -148,10 +154,12 @@ export default function Blog() {
                         <img
                           src={urlFor(post.mainImage).width(700).height(420).url()}
                           alt={post.mainImage.alt || post.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-500 text-xs font-mono">
+                        <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs font-mono">
                           No Image
                         </div>
                       )}

@@ -3,7 +3,11 @@ import { Link } from 'react-router-dom';
 import { Phone, MessageCircle } from 'lucide-react';
 
 const PHONE = '+254758850766';
-const WHATSAPP_URL = `https://wa.me/254758850766`;
+const WHATSAPP_URL =
+  'https://wa.me/254758850766?text=' +
+  encodeURIComponent(
+    "Hi Vantage Point Digital! I'd like to discuss a website for my business."
+  );
 const CALL_URL = `tel:${PHONE}`;
 
 export default function Footer() {
@@ -17,6 +21,8 @@ export default function Footer() {
             <img
               src="/images/logo-white.png"
               alt="Vantage Point Digital Logo"
+              loading="lazy"
+              decoding="async"
               className="h-8 sm:h-9 w-auto object-contain"
             />
             <div className="flex items-center gap-2">
@@ -29,22 +35,23 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Links (aligned with Navbar) */}
           <div className="flex flex-wrap items-start gap-y-3 gap-x-6 text-xs font-semibold tracking-widest uppercase text-gray-400">
             <a href="/#work" className="hover:text-[#D4AF37] transition-colors">Work</a>
             <a href="/#services" className="hover:text-[#D4AF37] transition-colors">Services</a>
+            <a href="/#process" className="hover:text-[#D4AF37] transition-colors">Process</a>
             <a href="/#pricing" className="hover:text-[#D4AF37] transition-colors">Pricing</a>
             <Link to="/services-pricing" className="text-[#D4AF37] hover:underline transition-colors">
               Rates &amp; Calculator
             </Link>
-            <Link to="/blog" className="hover:text-[#D4AF37] transition-colors">Journal</Link>
+            <Link to="/blog" className="hover:text-[#D4AF37] transition-colors">Blog</Link>
             <a href="#top" className="hover:text-[#D4AF37] transition-colors">Top ↑</a>
           </div>
 
           {/* Contact Info */}
           <div className="flex flex-col gap-3">
             <span className="text-[11px] font-semibold tracking-widest uppercase text-[#D4AF37]">
-              CONTACT US
+              CONTACT
             </span>
             <a
               href={CALL_URL}
@@ -64,18 +71,18 @@ export default function Footer() {
               <span className="w-7 h-7 rounded-full bg-[#112240] border border-white/10 flex items-center justify-center group-hover:border-[#25D366]/50 transition-colors">
                 <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
               </span>
-              <span className="font-mono tracking-wide">WhatsApp Us</span>
+              <span className="font-mono tracking-wide">Chat on WhatsApp</span>
             </a>
           </div>
         </div>
 
         {/* Bottom row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-          <p>© 2024 Vantage Point Digital. All rights reserved.</p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+          <p>© {new Date().getFullYear()} Vantage Point Digital. All rights reserved.</p>
           <p className="flex items-center gap-4">
-            <span className="hover:text-gray-400 transition-colors cursor-pointer">Privacy Policy</span>
+            <span className="hover:text-gray-200 transition-colors cursor-pointer">Privacy Policy</span>
             <span>•</span>
-            <span className="hover:text-gray-400 transition-colors cursor-pointer">Terms of Engagement</span>
+            <span className="hover:text-gray-200 transition-colors cursor-pointer">Terms of Engagement</span>
           </p>
         </div>
       </div>

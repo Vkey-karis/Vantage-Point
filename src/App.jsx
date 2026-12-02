@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AuditModal from './components/AuditModal';
 import FloatingContact from './components/FloatingContact';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import Home from './pages/Home';
-import Blog from './pages/Blog';
-import SinglePost from './pages/SinglePost';
-import ServicesPricing from './pages/ServicesPricing';
+
+const Blog = lazy(() => import('./pages/Blog'));
+const SinglePost = lazy(() => import('./pages/SinglePost'));
+const ServicesPricing = lazy(() => import('./pages/ServicesPricing'));
 
 // Automatically scroll to top on route change
 function ScrollToTop() {
@@ -21,6 +23,14 @@ function ScrollToTop() {
   return null;
 }
 
+function PageFallback() {
+  return (
+    <div className="min-h-[60vh] bg-[#0A192F] text-white flex items-center justify-center pt-28">
+      <div className="w-10 h-10 rounded-full border-2 border-[#D4AF37]/20 border-t-[#D4AF37] animate-spin" />
+    </div>
+  );
+}
+
 export default function App() {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
 
@@ -28,32 +38,36 @@ export default function App() {
   const handleCloseAudit = () => setIsAuditModalOpen(false);
 
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div id="top" className="min-h-screen bg-[#0A192F] text-white selection:bg-[#D4AF37] selection:text-[#0A192F] flex flex-col justify-between">
-        {/* Sticky Navigation */}
-        <Navbar onOpenAudit={handleOpenAudit} />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTop />
+        <div id="top" className="min-h-screen bg-[#0A192F] text-white selection:bg-[#D4AF37] selection:text-[#0A192F] flex flex-col justify-between overflow-x-hidden">
+          {/* Sticky Navigation */}
+          <Navbar onOpenAudit={handleOpenAudit} />
 
-        {/* Application Page Routing */}
-        <Routes>
-          <Route path="/" element={<Home onOpenAudit={handleOpenAudit} />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<SinglePost />} />
-          <Route path="/services-pricing" element={<ServicesPricing />} />
-        </Routes>
+          {/* Application Page Routing */}
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<Home onOpenAudit={handleOpenAudit} />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<SinglePost />} />
+              <Route path="/services-pricing" element={<ServicesPricing />} />
+            </Routes>
+          </Suspense>
 
-        {/* Footer with white & gold logo */}
-        <Footer />
+          {/* Footer with white & gold logo */}
+          <Footer />
 
-        {/* Interactive Free Audit Modal */}
-        <AuditModal isOpen={isAuditModalOpen} onClose={handleCloseAudit} />
+          {/* Interactive Modal (kept for compatibility if triggered) */}
+          <AuditModal isOpen={isAuditModalOpen} onClose={handleCloseAudit} />
 
-        {/* Persistent floating WhatsApp / Call button */}
-        <FloatingContact />
+          {/* Persistent floating WhatsApp / Call button */}
+          <FloatingContact />
 
-        {/* Animated Circular Progress Scroll To Top Button */}
-        <ScrollToTopButton />
-      </div>
-    </BrowserRouter>
+          {/* Animated Circular Progress Scroll To Top Button */}
+          <ScrollToTopButton />
+        </div>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

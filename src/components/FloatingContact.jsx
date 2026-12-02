@@ -22,7 +22,7 @@ export default function FloatingContact() {
             className="bg-[#112240] border border-[#D4AF37]/30 rounded-2xl shadow-2xl p-4 w-56 text-white"
           >
             <p className="text-[11px] uppercase tracking-widest text-[#D4AF37] font-semibold mb-3">
-              Contact Us Now
+              Get in Touch
             </p>
 
             {/* WhatsApp */}
@@ -50,7 +50,7 @@ export default function FloatingContact() {
                 <Phone className="w-4 h-4 text-[#0A192F]" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-white">Call Us</p>
+                <p className="text-xs font-semibold text-white">Call Me</p>
                 <p className="text-[10px] text-gray-400 font-mono">{PHONE}</p>
               </div>
             </a>
@@ -64,7 +64,7 @@ export default function FloatingContact() {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         className="relative w-14 h-14 rounded-full bg-[#25D366] shadow-[0_4px_20px_rgba(37,211,102,0.4)] flex items-center justify-center transition-all duration-300 hover:shadow-[0_4px_30px_rgba(37,211,102,0.6)]"
-        aria-label="Contact us on WhatsApp or by phone"
+        aria-label="Contact me on WhatsApp or by phone"
       >
         <motion.span
           animate={{ rotate: open ? 90 : 0 }}

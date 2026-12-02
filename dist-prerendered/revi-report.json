@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T15:58:39.634Z",
+  "generatedAt": "2026-12-02T08:30:02.066Z",
   "summary": {
     "total": 4,
     "ok": 4,
     "failed": 0,
-    "avgScore": 91
+    "avgScore": 95
   },
   "routes": [
     {
       "route": "/",
-      "ms": 7063,
-      "score": 95,
+      "ms": 3680,
+      "score": 100,
       "passed": [
         "Has <title>",
         "Has meta description",
@@ -19,16 +19,15 @@
         "Has og:image",
         "Has h1",
         "Images have alt",
+        "Has canonical link",
         "Has lang attribute"
       ],
-      "failed": [
-        "Has canonical link"
-      ]
+      "failed": []
     },
     {
       "route": "/blog",
-      "ms": 7798,
-      "score": 95,
+      "ms": 7767,
+      "score": 100,
       "passed": [
         "Has <title>",
         "Has meta description",
@@ -37,15 +36,14 @@
         "Has og:image",
         "Has h1",
         "Images have alt",
+        "Has canonical link",
         "Has lang attribute"
       ],
-      "failed": [
-        "Has canonical link"
-      ]
+      "failed": []
     },
     {
       "route": "/blog/how-much-does-a-professional-website-cost-in-kenya-in-2026",
-      "ms": 7991,
+      "ms": 7752,
       "score": 80,
       "passed": [
         "Has <title>",
@@ -63,8 +61,8 @@
     },
     {
       "route": "/services-pricing",
-      "ms": 2690,
-      "score": 95,
+      "ms": 2199,
+      "score": 100,
       "passed": [
         "Has <title>",
         "Has meta description",
@@ -73,11 +71,10 @@
         "Has og:image",
         "Has h1",
         "Images have alt",
+        "Has canonical link",
         "Has lang attribute"
       ],
-      "failed": [
-        "Has canonical link"
-      ]
+      "failed": []
     }
   ],
   "errors": []

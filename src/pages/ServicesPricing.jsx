@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import SeoHead from '../components/SeoHead';
 import {
   Calculator,
   ArrowRight,
@@ -33,7 +34,7 @@ export const SERVICE_CATEGORIES = [
     id: 'web-design',
     title: '1. Website Design & Development',
     badge: 'Core Digital Flagship',
-    description: 'High-performance, bespoke web engineering designed to dominate search rankings and turn visitors into qualified leads.',
+    description: 'Fast, custom-built websites designed to rank well on Google and turn visitors into WhatsApp inquiries.',
     services: [
       {
         id: 'web-landing',
@@ -187,7 +188,7 @@ export const SERVICE_CATEGORIES = [
         price: 35000,
         billing: 'monthly',
         isStartingPrice: true,
-        description: 'Aggressive industry takeover with competitive link acquisition and generative engine optimization.',
+        description: 'Ongoing content optimization, link building, and visibility improvements for Google and AI search.',
       },
     ],
   },
@@ -241,7 +242,7 @@ export const SERVICE_CATEGORIES = [
         price: 10000,
         billing: 'monthly',
         isStartingPrice: true,
-        description: 'Weekly A/B testing, bid management, audience scaling, and ROAS reporting.',
+        description: 'Weekly ad testing, budget management, audience refinement, and clear results reporting.',
       },
       {
         id: 'ads-google-mgmt',
@@ -482,7 +483,7 @@ export const PREDEFINED_BUNDLES = [
     priceMonthly: 30000,
     priceSetup: 5000, // setup for ad account / tracking
     popular: true,
-    tagline: 'Our flagship package engineered for revenue-focused small & medium enterprises.',
+    tagline: 'A popular all-in-one package built for growing small & medium businesses.',
     features: [
       'Up to 12 curated social media posts per month',
       'Full Meta Ads management & optimization',
@@ -784,7 +785,12 @@ export default function ServicesPricing() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A192F] text-white pt-28 pb-36 relative">
+    <div className="min-h-screen bg-[#0A192F] text-white pt-28 pb-36 relative overflow-x-hidden">
+      <SeoHead
+        title="Service Catalogue & Price Calculator | Vantage Point Digital"
+        description="Explore Kenyan market pricing in KSh across 8 service categories and build your custom website or marketing quote."
+        path="/services-pricing"
+      />
       {/* Ambient background glows */}
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#D4AF37]/5 rounded-full blur-[180px] pointer-events-none" />
 
@@ -815,7 +821,7 @@ export default function ServicesPricing() {
           </h1>
 
           <p className="mt-5 text-gray-300 font-sans text-base sm:text-lg leading-relaxed max-w-3xl">
-            Explore our complete 8-category digital service directory below or use our interactive cost calculator to handpick services, model your one-time vs monthly investments, and start a WhatsApp negotiation.
+            Explore the complete 8-category digital service directory below or use the interactive cost calculator to handpick services, model your one-time vs monthly investments, and start a WhatsApp negotiation.
           </p>
         </div>
 
@@ -865,9 +871,9 @@ export default function ServicesPricing() {
                     <span className="text-[11px] font-semibold uppercase tracking-widest text-[#D4AF37] block font-sans">
                       OPTION A · PREDEFINED DIGITAL GROWTH BUNDLE
                     </span>
-                    <h3 className="font-serif text-2xl font-bold text-white mt-1">
+                    <h2 className="font-serif text-2xl font-bold text-white mt-1">
                       Choose an all-in-one recurring package
-                    </h3>
+                    </h2>
                   </div>
                   {selectedBundleId && (
                     <button
@@ -886,7 +892,16 @@ export default function ServicesPricing() {
                     return (
                       <div
                         key={bundle.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={isSelected}
                         onClick={() => handleSelectBundle(bundle.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleSelectBundle(bundle.id);
+                          }
+                        }}
                         className={`cursor-pointer rounded-2xl p-5 border transition-all duration-300 flex flex-col justify-between relative ${
                           isSelected
                             ? 'bg-[#0A192F] border-[#D4AF37] shadow-[0_0_30px_rgba(212,175,55,0.15)] ring-1 ring-[#D4AF37]'
@@ -901,9 +916,9 @@ export default function ServicesPricing() {
 
                         <div>
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className="font-serif text-lg font-bold text-white">
+                            <h3 className="font-serif text-lg font-bold text-white">
                               {bundle.name}
-                            </h4>
+                            </h3>
                             <div
                               className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors ${
                                 isSelected
@@ -953,9 +968,9 @@ export default function ServicesPricing() {
                   <span className="text-[11px] font-semibold uppercase tracking-widest text-[#D4AF37] block font-sans">
                     OPTION B · BESPOKE SERVICE SELECTION
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-white mt-1">
+                  <h2 className="font-serif text-2xl font-bold text-white mt-1">
                     Select individual services &amp; add-ons
-                  </h3>
+                  </h2>
                   <p className="text-gray-400 text-sm mt-1">
                     Click any service to toggle it. Use the quantity counter for multi-unit services.
                   </p>
@@ -967,9 +982,9 @@ export default function ServicesPricing() {
                       <span className="text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/20">
                         {category.badge}
                       </span>
-                      <h4 className="font-serif text-xl font-bold text-white mt-2">
+                      <h3 className="font-serif text-xl font-bold text-white mt-2">
                         {category.title}
-                      </h4>
+                      </h3>
                       {category.note && (
                         <p className="text-xs text-[#D4AF37]/80 mt-1 italic font-sans">
                           {category.note}
@@ -1001,9 +1016,9 @@ export default function ServicesPricing() {
                                 className="cursor-pointer flex-1"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <h5 className="font-serif text-base font-bold text-white leading-snug">
+                                  <h4 className="font-serif text-base font-bold text-white leading-snug">
                                     {service.name}
-                                  </h5>
+                                  </h4>
                                   {isSelected && (
                                     <span className="text-[9px] font-bold tracking-wider uppercase text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 rounded-full border border-[#D4AF37]/30 shrink-0">
                                       Added ✓
@@ -1087,8 +1102,17 @@ export default function ServicesPricing() {
                             return (
                               <div
                                 key={addon.id}
+                                role="button"
+                                tabIndex={0}
+                                aria-pressed={isSelected}
                                 onClick={() => handleToggleService(addon.id)}
-                                className={`cursor-pointer rounded-xl p-3 border transition-all duration-200 flex items-center justify-between gap-3 ${
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    handleToggleService(addon.id);
+                                  }
+                                }}
+                                className={`cursor-pointer rounded-xl p-3 min-h-[52px] border transition-all duration-200 flex items-center justify-between gap-3 ${
                                   isSelected
                                     ? 'bg-[#0A192F] border-[#D4AF37]'
                                     : 'bg-[#112240]/50 border-white/5 hover:border-white/20'
@@ -1153,9 +1177,9 @@ export default function ServicesPricing() {
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-[#D4AF37] block font-sans">
                   STEP 3 · OPTIONAL PROJECT NOTES &amp; CONTEXT
                 </span>
-                <h3 className="font-serif text-2xl font-bold text-white">
-                  Tell us about your timeline &amp; requirements
-                </h3>
+                <h2 className="font-serif text-2xl font-bold text-white">
+                  Share your timeline &amp; requirements
+                </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div>
@@ -1190,7 +1214,7 @@ export default function ServicesPricing() {
                   </label>
                   <textarea
                     rows={3}
-                    placeholder="e.g. We need M-Pesa integration with Daraja API, multi-currency support, and want to launch before next quarter..."
+                    placeholder="e.g. I need M-Pesa integration with Daraja API, multi-currency support, and want to launch before next quarter..."
                     value={customNotes}
                     onChange={(e) => setCustomNotes(e.target.value)}
                     className="w-full bg-[#0A192F] border border-white/10 focus:border-[#D4AF37] rounded-xl p-4 text-sm text-white placeholder-gray-500 focus:outline-none transition-colors"
@@ -1223,9 +1247,9 @@ export default function ServicesPricing() {
                     <span className="text-[10px] font-bold tracking-widest uppercase text-[#D4AF37] block font-sans">
                       LIVE ESTIMATE
                     </span>
-                    <h3 className="font-serif text-xl font-bold text-white">
+                    <h2 className="font-serif text-xl font-bold text-white">
                       Your Quotation Summary
-                    </h3>
+                    </h2>
                   </div>
                   {calculations.selectedCount > 0 && (
                     <button
@@ -1338,11 +1362,11 @@ export default function ServicesPricing() {
 
               {/* Consultation Card */}
               <div className="rounded-2xl bg-[#112240]/80 border border-white/10 p-6 text-center">
-                <h4 className="font-serif text-lg font-bold text-white mb-2">
+                <h3 className="font-serif text-lg font-bold text-white mb-2">
                   Need a custom corporate tender or PDF quotation?
-                </h4>
+                </h3>
                 <p className="text-xs text-gray-400 leading-relaxed mb-4">
-                  We prepare formal itemized proposals and service level agreements (SLAs) within 24 hours.
+                  I prepare formal itemized proposals and service agreements within 24 hours.
                 </p>
                 <a
                   href={`tel:+${WHATSAPP_PHONE}`}
@@ -1396,9 +1420,9 @@ export default function ServicesPricing() {
                     <span className="text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30">
                       {category.badge}
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-3">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-3">
                       {category.title}
-                    </h3>
+                    </h2>
                     <p className="mt-2 text-gray-300 text-sm sm:text-base leading-relaxed">
                       {category.description}
                     </p>
@@ -1484,9 +1508,9 @@ export default function ServicesPricing() {
                   {/* Add-ons section if present */}
                   {category.addOns && category.addOns.length > 0 && (
                     <div className="mt-8 pt-6 border-t border-white/10">
-                      <h4 className="font-serif text-lg font-bold text-[#D4AF37] mb-3">
+                      <h3 className="font-serif text-lg font-bold text-[#D4AF37] mb-3">
                         Category Add-ons
-                      </h4>
+                      </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         {category.addOns.map((addon) => {
                           const isSelected = !!selectedServices[addon.id]?.selected;
@@ -1531,9 +1555,9 @@ export default function ServicesPricing() {
                 <span className="text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30">
                   Full Recurring Coverage
                 </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-3">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-3">
                   8. Monthly Digital Growth Packages
-                </h3>
+                </h2>
                 <p className="mt-2 text-gray-300 text-sm sm:text-base leading-relaxed">
                   Turnkey retainers combining social media execution, paid advertising campaigns, and continuous search visibility under one dedicated digital lead.
                 </p>
@@ -1553,7 +1577,7 @@ export default function ServicesPricing() {
                     >
                       <div>
                         <div className="flex items-center justify-between mb-3">
-                          <h4 className="font-serif text-xl font-bold text-white">{bundle.name}</h4>
+                          <h3 className="font-serif text-xl font-bold text-white">{bundle.name}</h3>
                           {bundle.popular && (
                             <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#D4AF37] text-[#0A192F]">
                               Recommended
@@ -1710,9 +1734,9 @@ export default function ServicesPricing() {
                       <Calculator className="w-4 h-4 stroke-[2.5]" />
                     </div>
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-white leading-tight">
+                      <h2 className="font-serif text-lg font-bold text-white leading-tight">
                         Your Live Estimate
-                      </h3>
+                      </h2>
                       <span className="text-[10px] text-gray-400 font-sans">
                         {calculations.selectedCount} services selected
                       </span>
@@ -1833,7 +1857,7 @@ export default function ServicesPricing() {
                                   handleToggleService(item.id);
                                 }
                               }}
-                              className="p-1 hover:text-red-400 text-gray-400 transition-colors"
+                              className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-red-400 text-gray-400 transition-colors"
                               aria-label="Remove service"
                             >
                               <X className="w-3.5 h-3.5" />
