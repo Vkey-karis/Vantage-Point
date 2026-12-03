@@ -1,10 +1,15 @@
-import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import React, { useState, useRef, useCallback, forwardRef } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
-import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useIsDesktop } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useIsDesktop, useCanHover } from '../lib/motionConfig';
 
-function ProjectCard({ project, idx, totalCount, hydrated, isDesktop, prefersReducedMotion }) {
+const ProjectCard = forwardRef(function ProjectCard({ project, idx, totalCount, hydrated, isDesktop, prefersReducedMotion, canHover }, forwardedRef) {
   const cardRef = useRef(null);
+  const attachCardRef = useCallback((node) => {
+    cardRef.current = node;
+    if (typeof forwardedRef === 'function') forwardedRef(node);
+    else if (forwardedRef) forwardedRef.current = node;
+  }, [forwardedRef]);
   const enableParallax = isDesktop && !prefersReducedMotion;
 
   const { scrollYProgress } = useScroll({
@@ -19,17 +24,22 @@ function ProjectCard({ project, idx, totalCount, hydrated, isDesktop, prefersRed
 
   return (
     <motion.div
-      ref={cardRef}
+      ref={attachCardRef}
+      layout
       initial={hiddenInitial}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_CONFIG}
       transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : idx * 0.1 }}
+      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
     >
-      <a
+      <motion.a
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group block rounded-3xl bg-[#112240] border border-white/10 hover:border-[#D4AF37]/70 transition-all duration-500 overflow-hidden shadow-2xl hover:shadow-[0_20px_50px_rgba(10,25,47,0.7)]"
+        whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+        transition={REVEAL_TRANSITION}
+        className="group block rounded-3xl bg-[#112240] border border-white/10 hover:border-[#D4AF37]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] transition-all duration-300 overflow-hidden shadow-2xl hover:shadow-[0_20px_50px_rgba(10,25,47,0.7)]"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-10 lg:p-12">
           {/* Left Column: Project Info (5 cols) */}
@@ -189,15 +199,16 @@ function ProjectCard({ project, idx, totalCount, hydrated, isDesktop, prefersRed
             )}
           </div>
         </div>
-      </a>
+      </motion.a>
     </motion.div>
   );
-}
+});
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState('ALL');
   const hydrated = useHydrated();
   const isDesktop = useIsDesktop();
+  const canHover = useCanHover();
   const prefersReducedMotion = useReducedMotion();
 
   const projects = [
@@ -263,7 +274,11 @@ export default function Work() {
     },
   ];
 
-  const filterTabs = ['ALL', 'WEB DESIGN', 'E-COMMERCE', 'CORPORATE', 'BRANDING'];
+  const filterTabs = ['ALL', 'WEB DESIGN', 'E-COMMERCE', 'CORPORATE', 'BRANDING'].filter(
+    (tab) => tab === 'ALL' || projects.some((project) =>
+      project.filterCategory === tab || project.categoryLabels.includes(tab)
+    )
+  );
 
   const filteredProjects =
     activeFilter === 'ALL'
@@ -295,13 +310,20 @@ export default function Work() {
               <button
                 key={tab}
                 onClick={() => setActiveFilter(tab)}
-                className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs uppercase tracking-widest font-semibold transition-all duration-300 ${
+                className={`relative isolate px-4 py-2.5 min-h-[44px] rounded-full text-xs uppercase tracking-widest font-semibold transition-colors duration-300 ${
                   activeFilter === tab
-                    ? 'bg-[#D4AF37] text-[#0A192F] shadow-[0_0_15px_rgba(212,175,55,0.3)]'
+                    ? 'text-[#0A192F] shadow-[0_0_15px_rgba(212,175,55,0.3)]'
                     : 'bg-[#112240] text-gray-300 hover:text-white border border-white/5'
                 }`}
               >
-                {tab}
+                {activeFilter === tab && (
+                  <motion.span
+                    layoutId="work-filter-active-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-[#D4AF37]"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
               </button>
             ))}
           </motion.div>
@@ -309,17 +331,20 @@ export default function Work() {
 
         {/* Project Showcase Cards */}
         <div className="space-y-10">
-          {filteredProjects.map((project, idx) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              idx={idx}
-              totalCount={projects.length}
-              hydrated={hydrated}
-              isDesktop={isDesktop}
-              prefersReducedMotion={prefersReducedMotion}
-            />
-          ))}
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                idx={idx}
+                totalCount={projects.length}
+                hydrated={hydrated}
+                isDesktop={isDesktop}
+                prefersReducedMotion={prefersReducedMotion}
+                canHover={canHover}
+              />
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>

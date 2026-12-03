@@ -1,20 +1,14 @@
-import React, { useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
-import { useLenis } from 'lenis/react';
+import React from 'react';
+import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 
 export default function ScrollProgressBar() {
   const prefersReducedMotion = useReducedMotion();
-  const lenisProgress = useMotionValue(0);
-  const lenis = useLenis((instance) => lenisProgress.set(instance.progress), [lenisProgress]);
-  const scaleX = useSpring(lenisProgress, {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
     damping: 30,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    if (lenis) lenisProgress.set(lenis.progress);
-  }, [lenis, lenisProgress]);
 
   if (prefersReducedMotion) {
     return null;

@@ -7,7 +7,7 @@ export const REVEAL_TRANSITION = {
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.16,
+  amount: 0.2,
 };
 
 export const REVEAL_DISTANCE = 40;
@@ -37,4 +37,18 @@ export function useIsDesktop() {
   }, []);
 
   return isDesktop;
+}
+
+export function useCanHover() {
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setCanHover(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  return canHover;
 }

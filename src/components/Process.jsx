@@ -38,7 +38,7 @@ export default function Process() {
   return (
     <section id="process" className="relative bg-[#0A192F] text-white py-14 sm:py-16 border-b border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={REVEAL_TRANSITION} className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 mb-4 justify-center">
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -54,7 +54,7 @@ export default function Process() {
           <p className="mt-4 text-gray-400 font-sans text-base sm:text-lg">
             A simple three-step process to get your business online fast and bring in customers.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {steps.map((item, idx) => {

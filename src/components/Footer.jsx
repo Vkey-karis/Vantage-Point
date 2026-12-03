@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Phone, MessageCircle } from 'lucide-react';
 
 const PHONE = '+254758850766';
@@ -11,6 +12,7 @@ const WHATSAPP_URL =
 const CALL_URL = `tel:${PHONE}`;
 
 export default function Footer() {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <footer className="relative bg-[#0A192F] text-white border-t border-[#D4AF37]/30 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -62,17 +64,19 @@ export default function Footer() {
               </span>
               <span className="font-mono tracking-wide">{PHONE}</span>
             </a>
-            <a
+            <motion.a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               className="inline-flex items-center gap-2.5 text-sm text-gray-300 hover:text-white transition-colors group"
             >
               <span className="w-7 h-7 rounded-full bg-[#112240] border border-white/10 flex items-center justify-center group-hover:border-[#25D366]/50 transition-colors">
                 <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
               </span>
               <span className="font-mono tracking-wide">Chat on WhatsApp</span>
-            </a>
+            </motion.a>
           </div>
         </div>
 

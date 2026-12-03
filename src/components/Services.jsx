@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Monitor, Search, TrendingUp, Sparkles, ArrowUpRight, Code, Zap, BarChart3, Layers, Target } from 'lucide-react';
-import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useCanHover } from '../lib/motionConfig';
 
 export default function Services() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
+  const canHover = useCanHover();
   const initial = getRevealInitial(hydrated, prefersReducedMotion);
   return (
     <section id="services" className="relative bg-[#0A192F] text-white py-14 sm:py-16 overflow-hidden">
@@ -41,7 +42,8 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={REVEAL_TRANSITION}
-            whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
             className="md:col-span-4 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#D4AF37]/10 rounded-full blur-2xl group-hover:bg-[#D4AF37]/20 transition-all duration-500 pointer-events-none" />
@@ -95,7 +97,8 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.1 }}
-            whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
             className="md:col-span-2 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-44 h-44 bg-[#D4AF37]/5 rounded-full blur-2xl group-hover:bg-[#D4AF37]/15 transition-all duration-500 pointer-events-none" />
@@ -141,7 +144,8 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.2 }}
-            whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
             className="md:col-span-3 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-44 h-44 bg-[#D4AF37]/5 rounded-full blur-2xl group-hover:bg-[#D4AF37]/15 transition-all duration-500 pointer-events-none" />
@@ -186,7 +190,8 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.3 }}
-            whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
             className="md:col-span-3 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-44 h-44 bg-[#D4AF37]/5 rounded-full blur-2xl group-hover:bg-[#D4AF37]/15 transition-all duration-500 pointer-events-none" />

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { useLenis } from 'lenis/react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 const NAV_WHATSAPP_URL =
   'https://wa.me/254758850766?text=' +
@@ -13,6 +14,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
   const lenis = useLenis((instance) => setScrolled(instance.scroll > 20), []);
 
   useEffect(() => {
@@ -122,30 +124,44 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu Dropdown */}
+      <AnimatePresence>
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#F3F4F6] border-b border-black/10 px-6 py-6 space-y-4 shadow-xl animate-fadeIn">
+        <motion.div
+          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
+          transition={{ duration: prefersReducedMotion ? 0.12 : 0.24, ease: 'easeOut' }}
+          className="lg:hidden bg-[#F3F4F6] border-b border-black/10 px-6 py-6 space-y-4 shadow-xl"
+        >
           <div className="flex flex-col space-y-3">
-            {navLinks.map((link) =>
-              link.href.startsWith('#') || link.href.startsWith('/#') ? (
-                <a
+            {navLinks.map((link, index) => {
+              const itemMotion = {
+                initial: { opacity: 0, y: prefersReducedMotion ? 0 : -5 },
+                animate: { opacity: 1, y: 0, transition: { delay: prefersReducedMotion ? 0 : index * 0.05 } },
+                exit: { opacity: 0, transition: { duration: 0.1 } },
+              };
+              return link.href.startsWith('#') || link.href.startsWith('/#') ? (
+                <motion.a
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
+                  {...itemMotion}
                   className="text-sm font-semibold uppercase tracking-widest text-[#0A192F] hover:text-[#D4AF37] py-2 border-b border-black/5 transition-colors"
                 >
                   {link.label}
-                </a>
+                </motion.a>
               ) : (
+                <motion.div key={link.label} {...itemMotion}>
                 <Link
-                  key={link.label}
                   to={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm font-semibold uppercase tracking-widest text-[#0A192F] hover:text-[#D4AF37] py-2 border-b border-black/5 transition-colors"
+                  className="text-sm font-semibold uppercase tracking-widest text-[#0A192F] hover:text-[#D4AF37] py-2 border-b border-black/5 transition-colors block"
                 >
                   {link.label}
                 </Link>
-              )
-            )}
+                </motion.div>
+              );
+            })}
           </div>
           <div className="pt-2">
             <a
@@ -159,8 +175,9 @@ export default function Navbar() {
               <span>Chat on WhatsApp</span>
             </a>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </nav>
   );
 }

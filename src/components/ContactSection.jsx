@@ -65,7 +65,7 @@ export default function ContactSection() {
       className="relative bg-[#0A192F] text-white py-14 sm:py-16 border-b border-white/5 overflow-hidden"
     >
       <div className="max-w-3xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="text-center mb-12">
+        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={REVEAL_TRANSITION} className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-4 justify-center">
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -81,7 +81,7 @@ export default function ContactSection() {
           <p className="mt-4 text-gray-300 font-sans text-base sm:text-lg">
             Tell me what you need and how to reach you. I usually reply within a few hours.
           </p>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={initial}
@@ -100,15 +100,17 @@ export default function ContactSection() {
                 Thank you, <span className="text-[#D4AF37] font-semibold">{formData.name}</span>. I have received your message and will get back to you soon.
               </p>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                <a
+                <motion.a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                   className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#25D366] text-[#0A192F] text-xs uppercase tracking-widest font-bold hover:bg-[#20b858] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Chat on WhatsApp</span>
-                </a>
+                </motion.a>
                 <button
                   type="button"
                   onClick={() => {
@@ -184,15 +186,17 @@ export default function ContactSection() {
                   <AlertCircle className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
                   <div className="text-xs text-gray-200 space-y-2">
                     <p>{errorMsg}</p>
-                    <a
+                    <motion.a
                       href={buildWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
+                      whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                      whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                       className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg bg-[#25D366] text-[#0A192F] font-bold uppercase tracking-wider text-[11px] hover:bg-[#20b858] transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Send This Message on WhatsApp</span>
-                    </a>
+                    </motion.a>
                   </div>
                 </div>
               )}
@@ -207,15 +211,17 @@ export default function ContactSection() {
                   <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>
                 </button>
 
-                <a
+                <motion.a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                   className="min-h-[48px] py-3.5 px-6 rounded-xl bg-[#0A192F] border border-[#25D366]/40 text-[#25D366] font-sans text-xs uppercase tracking-widest font-bold hover:bg-[#25D366]/10 transition-colors flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Chat on WhatsApp</span>
-                </a>
+                </motion.a>
               </div>
             </form>
           )}

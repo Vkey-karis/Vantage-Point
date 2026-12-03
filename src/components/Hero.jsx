@@ -106,15 +106,17 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-              <a
+              <motion.a
                 href={HERO_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                 className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-[#0A192F] text-white font-sans text-sm uppercase tracking-widest font-semibold hover:bg-[#112240] shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 text-center"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" />
                 <span>Chat on WhatsApp</span>
-              </a>
+              </motion.a>
 
               <a
                 href="#work"

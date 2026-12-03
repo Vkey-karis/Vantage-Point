@@ -65,15 +65,17 @@ export default function About() {
               I started Vantage Point because many great Kenyan businesses are still hard to find online, or have websites that don't reflect how good they really are. I want to change that. I build websites that look professional, load quickly and make it easy for customers to reach you, and I improve existing sites the same way. Every project gets my personal attention, because your business matters to me.
             </p>
 
-            <a
+            <motion.a
               href={ABOUT_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#D4AF37] text-[#0A192F] font-sans text-xs uppercase tracking-widest font-bold hover:bg-[#c49f2c] transition-colors shadow-lg"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
-            </a>
+            </motion.a>
           </div>
         </motion.div>
       </div>

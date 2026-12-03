@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Sparkles, ArrowRight, Calculator, MessageCircle } from 'lucide-react';
-import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useCanHover } from '../lib/motionConfig';
 
 const WHATSAPP_PHONE = '254758850766';
 
@@ -14,6 +14,7 @@ function getPlanWhatsAppUrl(planName, price) {
 export default function Pricing() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
+  const canHover = useCanHover();
   const initial = getRevealInitial(hydrated, prefersReducedMotion);
   const plans = [
     {
@@ -75,7 +76,7 @@ export default function Pricing() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={REVEAL_TRANSITION} className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 mb-4 justify-center">
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -91,7 +92,7 @@ export default function Pricing() {
           <p className="mt-4 text-gray-400 font-sans text-base sm:text-lg">
             Clear, fixed packages with no hidden fees.
           </p>
-        </div>
+        </motion.div>
 
         {/* Pricing Cards Grid - items-stretch guarantees equal column stretch */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch pt-6">
@@ -102,6 +103,8 @@ export default function Pricing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : idx * 0.12 }}
+              whileHover={canHover && !prefersReducedMotion ? { y: plan.isPopular ? -8 : -4 } : undefined}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
               className={`relative rounded-2xl p-8 sm:p-10 flex flex-col h-full justify-between transition-all duration-300 ${
                 plan.isPopular
                   ? 'bg-[#112240] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(212,175,55,0.15)] md:relative md:-top-4 md:py-12 z-20'
@@ -152,10 +155,12 @@ export default function Pricing() {
 
               {/* Action Button: mt-auto guarantees it is stuck to the absolute bottom */}
               <div className="mt-auto pt-6 border-t border-white/5 w-full">
-                <a
+                <motion.a
                   href={getPlanWhatsAppUrl(plan.name, plan.price)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={canHover && !prefersReducedMotion ? { scale: 1.03 } : undefined}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                   className={`w-full group py-4 px-6 rounded-xl font-sans text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 transition-all duration-300 shadow-md ${
                     plan.isPopular
                       ? 'bg-[#D4AF37] text-[#0A192F] hover:bg-[#c49f2c] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]'
@@ -164,7 +169,7 @@ export default function Pricing() {
                 >
                   <MessageCircle className={`w-4 h-4 ${plan.isPopular ? 'text-[#0A192F]' : 'text-[#25D366]'}`} />
                   <span>{plan.buttonText}</span>
-                </a>
+                </motion.a>
               </div>
             </motion.div>
           ))}
