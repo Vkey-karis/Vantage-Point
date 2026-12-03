@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Send, MessageCircle, CheckCircle2, AlertCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../config/siteConfig';
-import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 export default function ContactSection() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
-  const initial = hydrated ? (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }) : false;
+  const initial = getRevealInitial(hydrated, prefersReducedMotion);
   const [formData, setFormData] = useState({
     name: '',
     contact: '',

@@ -42,7 +42,7 @@ The production build runs `vite build`, prerenders pages with ReviJS, and copies
 - `/services-pricing` — service catalogue and interactive pricing calculator.
 - `src/App.jsx` — routes, shared navigation and footer, smooth-scroll wrapper, and scroll reset on route change.
 - `src/components/SmoothScroll.jsx` — Lenis root instance and hash-link scrolling with an 80px sticky-header offset. Lenis is disabled for reduced-motion preferences.
-- `src/components/ScrollProgressBar.jsx` — fixed, non-interactive page progress line.
+- `src/components/ScrollProgressBar.jsx` — fixed, non-interactive page progress line driven by Lenis progress.
 - `src/lib/motionConfig.js` — shared reveal timing, viewport settings, hydration guard, and desktop breakpoint helper.
 - `src/lib/sanityClient.js` — public Sanity project and dataset configuration.
 - `studio/schemaTypes/` — Sanity post, author, category, and rich-text schemas.
@@ -51,7 +51,7 @@ The production build runs `vite build`, prerenders pages with ReviJS, and copies
 
 ## Scroll effects and image loading
 
-Homepage reveals use Framer Motion with a one-time viewport trigger. The hero mockups and work previews have desktop-only scroll parallax. Effects honor reduced-motion preferences; reveal elements render visibly before client hydration, and touch scrolling remains native. The calculator's internal scroll areas opt out of Lenis with `data-lenis-prevent`.
+Homepage reveals use Framer Motion with a one-time viewport trigger, a 40px rise, and a shared eased transition. The hero mockups and work previews have desktop-only scroll parallax. Lenis drives the progress indicator, sticky navigation state, and back-to-top progress ring directly. Effects honor reduced-motion preferences; reveal elements render visibly before client hydration, and touch scrolling remains native. The calculator's internal scroll areas opt out of Lenis with `data-lenis-prevent`.
 
 Below-the-fold content images use native `loading="lazy"` and asynchronous decoding. Hero mockups are loaded eagerly because they appear above the fold.
 

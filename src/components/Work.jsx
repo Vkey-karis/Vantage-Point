@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
-import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useIsDesktop } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useIsDesktop } from '../lib/motionConfig';
 
 function ProjectCard({ project, idx, totalCount, hydrated, isDesktop, prefersReducedMotion }) {
   const cardRef = useRef(null);
@@ -15,11 +15,7 @@ function ProjectCard({ project, idx, totalCount, hydrated, isDesktop, prefersRed
   // Subtle 30px parallax opposite to scroll (-15px to +15px) inside overflow-hidden frame
   const imageY = useTransform(scrollYProgress, [0, 1], [15, -15]);
 
-  const hiddenInitial = hydrated
-    ? prefersReducedMotion
-      ? { opacity: 0 }
-      : { opacity: 0, y: 24 }
-    : false;
+  const hiddenInitial = getRevealInitial(hydrated, prefersReducedMotion);
 
   return (
     <motion.div
@@ -27,7 +23,7 @@ function ProjectCard({ project, idx, totalCount, hydrated, isDesktop, prefersRed
       initial={hiddenInitial}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_CONFIG}
-      transition={REVEAL_TRANSITION}
+      transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : idx * 0.1 }}
     >
       <a
         href={project.url}
@@ -280,7 +276,7 @@ export default function Work() {
     <section id="work" className="relative bg-[#0A192F] text-white py-12 sm:py-16 border-b border-white/5 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <motion.div initial={getRevealInitial(hydrated, prefersReducedMotion)} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={REVEAL_TRANSITION} className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 mb-4">
               <span className="w-6 h-[1.5px] bg-[#D4AF37]" />
@@ -294,7 +290,7 @@ export default function Work() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <motion.div initial={getRevealInitial(hydrated, prefersReducedMotion)} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.12 }} className="flex flex-wrap gap-2">
             {filterTabs.map((tab) => (
               <button
                 key={tab}
@@ -308,8 +304,8 @@ export default function Work() {
                 {tab}
               </button>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Project Showcase Cards */}
         <div className="space-y-10">

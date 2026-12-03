@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Sparkles, ArrowRight, Calculator, MessageCircle } from 'lucide-react';
-import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 const WHATSAPP_PHONE = '254758850766';
 
@@ -14,7 +14,7 @@ function getPlanWhatsAppUrl(planName, price) {
 export default function Pricing() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
-  const initial = hydrated ? (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }) : false;
+  const initial = getRevealInitial(hydrated, prefersReducedMotion);
   const plans = [
     {
       name: 'Starter',

@@ -9,6 +9,11 @@
     overflow-x: hidden;
   }
 
+  /* Lenis owns wheel motion while enabled; native smooth behavior remains its fallback. */
+  html.lenis {
+    scroll-behavior: auto !important;
+  }
+
   body {
     overflow-x: hidden;
   }

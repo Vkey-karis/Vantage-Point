@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../config/siteConfig';
-import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 const ABOUT_WHATSAPP_URL =
   `https://wa.me/${WHATSAPP_NUMBER}?text=` +
@@ -16,7 +16,7 @@ const ABOUT_PHOTO_URL = '';
 export default function About() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
-  const initial = hydrated ? (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }) : false;
+  const initial = getRevealInitial(hydrated, prefersReducedMotion);
   return (
     <section
       id="about"

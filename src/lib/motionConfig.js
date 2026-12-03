@@ -1,14 +1,21 @@
 import { useState, useEffect } from 'react';
 
 export const REVEAL_TRANSITION = {
-  duration: 0.6,
-  ease: 'easeOut',
+  duration: 0.72,
+  ease: [0.22, 1, 0.36, 1],
 };
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.2,
+  amount: 0.16,
 };
+
+export const REVEAL_DISTANCE = 40;
+
+export function getRevealInitial(hydrated, prefersReducedMotion) {
+  if (!hydrated) return false;
+  return prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: REVEAL_DISTANCE };
+}
 
 export function useHydrated() {
   const [hydrated, setHydrated] = useState(false);

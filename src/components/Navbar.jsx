@@ -13,7 +13,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const lenis = useLenis();
+  const lenis = useLenis((instance) => setScrolled(instance.scroll > 20), []);
 
   useEffect(() => {
     if (!lenis) return;
@@ -28,12 +28,8 @@ export default function Navbar() {
   }, [mobileMenuOpen, lenis]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (lenis) setScrolled(lenis.scroll > 20);
+  }, [lenis]);
 
   const isHome = location.pathname === '/';
 

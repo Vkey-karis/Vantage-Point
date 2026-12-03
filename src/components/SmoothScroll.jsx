@@ -64,9 +64,10 @@ export default function SmoothScroll({ children }) {
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
+        lerp: 0.075,
         smoothWheel: true,
         syncTouch: false,
+        wheelMultiplier: 0.9,
       }}
     >
       <AnchorScrollHandler />

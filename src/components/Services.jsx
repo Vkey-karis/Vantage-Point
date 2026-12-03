@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Monitor, Search, TrendingUp, Sparkles, ArrowUpRight, Code, Zap, BarChart3, Layers, Target } from 'lucide-react';
-import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 export default function Services() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
-  const initial = hydrated ? (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }) : false;
+  const initial = getRevealInitial(hydrated, prefersReducedMotion);
   return (
     <section id="services" className="relative bg-[#0A192F] text-white py-14 sm:py-16 overflow-hidden">
       {/* Background ambient lighting */}

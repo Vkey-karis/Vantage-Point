@@ -1,14 +1,34 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 
 export default function ScrollToTopButton() {
+  const radius = 22;
+  const circumference = 2 * Math.PI * radius;
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const lenis = useLenis();
+  const ringProgress = useMotionValue(0);
+  const ringStrokeOffset = useTransform(ringProgress, [0, 100], [circumference, 0]);
+  const onLenisScroll = useCallback(
+    (instance) => {
+      setIsVisible(instance.scroll > 280);
+      const progress = instance.progress * 100;
+      ringProgress.set(progress);
+      setScrollProgress(Math.round(progress / 5) * 5);
+    },
+    [ringProgress]
+  );
+  const lenis = useLenis(onLenisScroll, [onLenisScroll]);
 
   useEffect(() => {
+    if (lenis) {
+      setIsVisible(lenis.scroll > 280);
+      ringProgress.set(lenis.progress * 100);
+      setScrollProgress(Math.round((lenis.progress * 100) / 5) * 5);
+      return;
+    }
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -23,13 +43,14 @@ export default function ScrollToTopButton() {
       // Calculate scroll progress percentage (0 - 100)
       if (totalHeight > 0) {
         const progress = Math.min(100, Math.max(0, (currentScrollY / totalHeight) * 100));
-        setScrollProgress(progress);
+        ringProgress.set(progress);
+        setScrollProgress(Math.round(progress / 5) * 5);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [lenis, ringProgress]);
 
   const scrollToTop = () => {
     if (lenis) {
@@ -43,10 +64,6 @@ export default function ScrollToTopButton() {
   };
 
   // SVG circular progress parameters
-  const radius = 22;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (scrollProgress / 100) * circumference;
-
   return (
     <AnimatePresence>
       {isVisible && (
@@ -79,14 +96,14 @@ export default function ScrollToTopButton() {
                 fill="transparent"
               />
               {/* Animated Progress indicator in Vantage Point Gold */}
-              <circle
+              <motion.circle
                 cx="26"
                 cy="26"
                 r={radius}
                 className="text-[#D4AF37] stroke-current transition-all duration-150 ease-out"
                 strokeWidth="2.5"
                 strokeDasharray={circumference}
-                strokeDashoffset={strokeDashoffset}
+                style={{ strokeDashoffset: ringStrokeOffset }}
                 strokeLinecap="round"
                 fill="transparent"
               />

@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Sparkles, ShieldCheck, MessageCircle } from 'lucide-react';
 import { AVAILABILITY_STATUS } from '../config/siteConfig';
-import { useIsDesktop } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useIsDesktop } from '../lib/motionConfig';
 
 const HERO_WHATSAPP_URL =
   'https://wa.me/254758850766?text=' +
@@ -12,8 +12,10 @@ const HERO_WHATSAPP_URL =
 
 export default function Hero() {
   const heroRef = useRef(null);
+  const hydrated = useHydrated();
   const isDesktop = useIsDesktop();
   const prefersReducedMotion = useReducedMotion();
+  const revealInitial = getRevealInitial(hydrated, prefersReducedMotion);
   const enableParallax = isDesktop && !prefersReducedMotion;
 
   const { scrollYProgress } = useScroll({
@@ -54,7 +56,14 @@ export default function Hero() {
             style={enableParallax ? { y: textY, opacity: textOpacity } : undefined}
             className="flex flex-col items-start"
           >
-            {/* Small Category Label with brand logo mark */}
+            <motion.div
+              initial={revealInitial}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={REVEAL_TRANSITION}
+              className="flex flex-col items-start"
+            >
+              {/* Small Category Label with brand logo mark */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-black/5 shadow-xs mb-6">
               <img
                 src="/images/logo-navy.png"
@@ -131,6 +140,7 @@ export default function Hero() {
                 <span>{AVAILABILITY_STATUS}</span>
               </div>
             </div>
+            </motion.div>
           </motion.div>
 
           {/* Right Column: Device Mockups Container */}
@@ -139,7 +149,13 @@ export default function Hero() {
             <div className="absolute w-[80%] h-[80%] bg-gradient-to-tr from-[#D4AF37]/15 via-[#0A192F]/5 to-transparent rounded-full filter blur-2xl pointer-events-none" />
 
             {/* Tightly Bound Device Cluster */}
-            <div className="relative w-full max-w-[500px] flex justify-center items-center">
+            <motion.div
+              initial={revealInitial}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.16 }}
+              className="relative w-full max-w-[500px] flex justify-center items-center"
+            >
               {/* Tablet Mockup: medium parallax (-80px) */}
               <motion.div
                 style={enableParallax ? { y: tabletY } : undefined}
@@ -217,7 +233,7 @@ export default function Hero() {
                   </div>
                 </div>
               </motion.div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

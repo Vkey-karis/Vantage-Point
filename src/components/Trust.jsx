@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Target, TrendingUp, Search } from 'lucide-react';
-import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 export default function Trust() {
   const hydrated = useHydrated();
@@ -25,11 +25,7 @@ export default function Trust() {
     },
   ];
 
-  const hiddenInitial = hydrated
-    ? prefersReducedMotion
-      ? { opacity: 0 }
-      : { opacity: 0, y: 24 }
-    : false;
+  const hiddenInitial = getRevealInitial(hydrated, prefersReducedMotion);
 
   return (
     <section className="relative bg-[#0A192F] text-white py-12 sm:py-16 border-b border-white/5 overflow-hidden">
