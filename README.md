@@ -1,44 +1,72 @@
-# Vantage Point Digital — Flagship Agency Website
+# Vantage Point Digital
 
-An award-winning, editorial digital agency website crafted with **React 19**, **Tailwind CSS**, **Framer Motion**, and **Lucide Icons**.
+The marketing website for Vantage Point Digital, a Nairobi-based web design and digital marketing agency. The site is a React single-page application with a Sanity-powered journal, an interactive services and pricing page, and a contact form with WhatsApp fallback.
 
-## 🎨 Design System & Palette
-- **Hero Section (Light Theme)**:
-  - Background: `#F3F4F6` (Cool Light Gray)
-  - Text & Accents: `#0A192F` (Deep Navy)
-- **Rest of Site (Dark Theme)**:
-  - Background: `#0A192F` (Deep Navy)
-  - Surface: `#112240` (Lighter Navy)
-  - Accents: `#D4AF37` (Champagne Gold)
-  - Text: `#FFFFFF` and muted `#94A3B8`
-- **Typography**:
-  - Headings: `Playfair Display` (Editorial Serif)
-  - Body, Buttons, Navigation: `Inter` (Clean Sans-Serif)
+## Tech stack
 
-## 📁 Key Components & Architecture
-- `index.html`: Google Fonts preconnect (`Playfair Display` & `Inter`) and responsive metadata
-- `src/components/Navbar.jsx`: Sticky blur navigation with brand logo and mobile drawer
-- `src/components/Hero.jsx`: Light-theme hero with tight, interactive device mockups (monitor, tablet, phone)
-- `src/components/Trust.jsx`: The "Why Us" philosophy & value pillars
-- `src/components/Work.jsx`: Award-winning case studies showcase with category filtering
-- `src/components/Services.jsx`: Symmetrical 6-column Bento Box grid with gold accents
-- `src/components/Process.jsx`: 3-stage strategic delivery framework
-- `src/components/Pricing.jsx`: Transparent pricing cards with KES currency and aligned action buttons
-- `src/components/AuditModal.jsx`: Interactive complimentary audit booking modal
-- `src/components/Footer.jsx`: Deep Navy footer with champagne gold border & white/gold logo
-- `public/images/`: Device mockups and transparent brand logos (`logo-navy.png`, `logo-white.png`)
+- React 19 and React Router 7
+- Vite 6 and Tailwind CSS 3
+- Framer Motion for scroll reveals, parallax, and interface motion
+- Lenis 1.3 for desktop smooth scrolling (`lenis/react`); touch scrolling stays native
+- Sanity for blog posts, authors, and categories
+- Vercel serverless function and Nodemailer for contact email
 
-## 🚀 Getting Started
+## Run locally
+
 ```bash
-# Install dependencies
 npm install
-
-# Start local development server
 npm run dev
+```
 
-# Build for production
+The main site runs on Vite's local development URL. The Sanity Studio is a separate app:
+
+```bash
+cd studio
+npm install
+npm run dev
+```
+
+## Build and preview
+
+```bash
 npm run build
-
-# Preview production build
 npm run preview
 ```
+
+The production build runs `vite build`, prerenders pages with ReviJS, and copies static assets. Vercel serves the generated `dist-prerendered` output and routes `/api/*` requests to serverless functions.
+
+## Pages and key files
+
+- `/` — the homepage, assembled in `src/pages/Home.jsx` from the hero, philosophy, work, services, process, pricing, about, testimonials, and contact sections.
+- `/blog` and `/blog/:slug` — Sanity-powered article listing and detail pages.
+- `/services-pricing` — service catalogue and interactive pricing calculator.
+- `src/App.jsx` — routes, shared navigation and footer, smooth-scroll wrapper, and scroll reset on route change.
+- `src/components/SmoothScroll.jsx` — Lenis root instance and hash-link scrolling with an 80px sticky-header offset. Lenis is disabled for reduced-motion preferences.
+- `src/components/ScrollProgressBar.jsx` — fixed, non-interactive page progress line.
+- `src/lib/motionConfig.js` — shared reveal timing, viewport settings, hydration guard, and desktop breakpoint helper.
+- `src/lib/sanityClient.js` — public Sanity project and dataset configuration.
+- `studio/schemaTypes/` — Sanity post, author, category, and rich-text schemas.
+- `api/contact.js` — validates inquiries and sends email through SMTP when configured.
+- `src/config/siteConfig.js` — public site URL, availability, and contact numbers.
+
+## Scroll effects and image loading
+
+Homepage reveals use Framer Motion with a one-time viewport trigger. The hero mockups and work previews have desktop-only scroll parallax. Effects honor reduced-motion preferences; reveal elements render visibly before client hydration, and touch scrolling remains native. The calculator's internal scroll areas opt out of Lenis with `data-lenis-prevent`.
+
+Below-the-fold content images use native `loading="lazy"` and asynchronous decoding. Hero mockups are loaded eagerly because they appear above the fold.
+
+## Contact email configuration
+
+Set these environment variables in the deployment environment to enable email delivery:
+
+- `SMTP_USER`
+- `SMTP_PASS`
+- `SMTP_HOST` (optional; defaults to `smtp.gmail.com`)
+- `SMTP_PORT` (optional; defaults to `465`)
+- `CONTACT_TO_EMAIL` (optional; defaults to `SMTP_USER`)
+
+If SMTP is unavailable or unconfigured, the contact form offers a prefilled WhatsApp message.
+
+## Founder photo
+
+No founder photo is currently present in `public/images/`. To add one, provide `public/images/about-photo.jpg` as a square image at least 600 × 600 pixels; the About component already has a placeholder location and descriptive alt text ready to enable.

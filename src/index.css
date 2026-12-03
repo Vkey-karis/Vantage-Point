@@ -13,6 +13,10 @@
     overflow-x: hidden;
   }
 
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
   *:focus-visible {
     outline: 2px solid #D4AF37;
     outline-offset: 2px;

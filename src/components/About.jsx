@@ -1,7 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../config/siteConfig';
+import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 const ABOUT_WHATSAPP_URL =
   `https://wa.me/${WHATSAPP_NUMBER}?text=` +
@@ -13,17 +14,20 @@ const ABOUT_WHATSAPP_URL =
 const ABOUT_PHOTO_URL = '';
 
 export default function About() {
+  const hydrated = useHydrated();
+  const prefersReducedMotion = useReducedMotion();
+  const initial = hydrated ? (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }) : false;
   return (
     <section
       id="about"
-      className="relative bg-[#0A192F] text-white py-24 sm:py-28 border-b border-white/5 overflow-hidden"
+      className="relative bg-[#0A192F] text-white py-14 sm:py-16 border-b border-white/5 overflow-hidden"
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={VIEWPORT_CONFIG}
+          transition={REVEAL_TRANSITION}
           className="rounded-3xl bg-[#112240]/80 border border-white/10 p-6 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-2xl"
         >
           {ABOUT_PHOTO_URL && (

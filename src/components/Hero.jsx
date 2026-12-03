@@ -1,7 +1,8 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Sparkles, ShieldCheck, MessageCircle } from 'lucide-react';
 import { AVAILABILITY_STATUS } from '../config/siteConfig';
+import { useIsDesktop } from '../lib/motionConfig';
 
 const HERO_WHATSAPP_URL =
   'https://wa.me/254758850766?text=' +
@@ -10,8 +11,28 @@ const HERO_WHATSAPP_URL =
   );
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const isDesktop = useIsDesktop();
+  const prefersReducedMotion = useReducedMotion();
+  const enableParallax = isDesktop && !prefersReducedMotion;
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Scroll-out parallax (desktop only): monitor slowest, tablet medium, phone fastest
+  const monitorY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const tabletY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const phoneY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.4]);
+
   return (
-    <section className="relative min-h-screen bg-[#F3F4F6] text-[#0A192F] pt-28 pb-16 lg:pt-36 lg:pb-24 flex items-center overflow-hidden">
+    <section
+      ref={heroRef}
+      className="relative min-h-screen bg-[#F3F4F6] text-[#0A192F] pt-28 pb-12 lg:pt-32 lg:pb-16 flex items-center overflow-hidden"
+    >
       {/* Subtle architectural background accents */}
       <div className="absolute inset-0 pointer-events-none opacity-40">
         <div
@@ -27,12 +48,10 @@ export default function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left Column (Text & Editorial Narrative) */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            style={enableParallax ? { y: textY, opacity: textOpacity } : undefined}
             className="flex flex-col items-start"
           >
             {/* Small Category Label with brand logo mark */}
@@ -98,7 +117,7 @@ export default function Hero() {
             </div>
 
             {/* Trust Proof Badges */}
-            <div className="mt-12 pt-8 border-t border-black/10 flex flex-wrap items-center gap-4 sm:gap-10 text-xs text-gray-600 font-medium">
+            <div className="mt-10 pt-6 border-t border-black/10 flex flex-wrap items-center gap-4 sm:gap-10 text-xs text-gray-600 font-medium">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
                 <span>Custom Built</span>
@@ -121,17 +140,11 @@ export default function Hero() {
 
             {/* Tightly Bound Device Cluster */}
             <div className="relative w-full max-w-[500px] flex justify-center items-center">
-              {/* Tablet Mockup: Overlapping top-left of the monitor */}
+              {/* Tablet Mockup: medium parallax (-80px) */}
               <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{
-                  duration: 4.5,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 0.6,
-                }}
-                whileHover={{ scale: 1.05, zIndex: 40 }}
-                className="absolute top-0 left-0 z-20 w-[45%] cursor-pointer drop-shadow-2xl transition-all duration-300"
+                style={enableParallax ? { y: tabletY } : undefined}
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.05, zIndex: 40 }}
+                className="absolute top-0 left-0 z-20 w-[45%] cursor-pointer drop-shadow-2xl transition-shadow duration-300"
               >
                 <div className="relative group">
                   <img
@@ -153,17 +166,11 @@ export default function Hero() {
                 </div>
               </motion.div>
 
-              {/* Monitor Mockup: Centered Anchor */}
+              {/* Monitor Mockup: slowest parallax (-40px) */}
               <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{
-                  duration: 4.2,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 0,
-                }}
-                whileHover={{ scale: 1.03, zIndex: 35 }}
-                className="relative z-10 w-[80%] cursor-pointer drop-shadow-2xl transition-all duration-300"
+                style={enableParallax ? { y: monitorY } : undefined}
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.03, zIndex: 35 }}
+                className="relative z-10 w-[80%] cursor-pointer drop-shadow-2xl transition-shadow duration-300"
               >
                 <div className="relative group">
                   <img
@@ -185,17 +192,11 @@ export default function Hero() {
                 </div>
               </motion.div>
 
-              {/* Phone Mockup: Overlapping bottom-right of the monitor */}
+              {/* Phone Mockup: fastest parallax (-120px) */}
               <motion.div
-                animate={{ y: [0, -12, 0] }}
-                transition={{
-                  duration: 3.8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 1.2,
-                }}
-                whileHover={{ scale: 1.08, zIndex: 50 }}
-                className="absolute bottom-0 right-0 z-30 w-[25%] cursor-pointer drop-shadow-2xl transition-all duration-300"
+                style={enableParallax ? { y: phoneY } : undefined}
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.08, zIndex: 50 }}
+                className="absolute bottom-0 right-0 z-30 w-[25%] cursor-pointer drop-shadow-2xl transition-shadow duration-300"
               >
                 <div className="relative group">
                   <img

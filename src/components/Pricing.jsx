@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Sparkles, ArrowRight, Calculator, MessageCircle } from 'lucide-react';
+import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 const WHATSAPP_PHONE = '254758850766';
 
@@ -11,6 +12,9 @@ function getPlanWhatsAppUrl(planName, price) {
 }
 
 export default function Pricing() {
+  const hydrated = useHydrated();
+  const prefersReducedMotion = useReducedMotion();
+  const initial = hydrated ? (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }) : false;
   const plans = [
     {
       name: 'Starter',
@@ -65,13 +69,13 @@ export default function Pricing() {
   ];
 
   return (
-    <section id="pricing" className="relative bg-[#0A192F] text-white py-32 overflow-hidden">
+    <section id="pricing" className="relative bg-[#0A192F] text-white py-14 sm:py-16 overflow-hidden">
       {/* Decorative ambient background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/5 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 mb-4 justify-center">
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -91,14 +95,16 @@ export default function Pricing() {
 
         {/* Pricing Cards Grid - items-stretch guarantees equal column stretch */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch pt-6">
-          {plans.map((plan) => (
+          {plans.map((plan, idx) => (
             <motion.div
               key={plan.name}
-              whileHover={{ y: plan.isPopular ? -16 : -6 }}
-              transition={{ duration: 0.3 }}
+              initial={initial}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : idx * 0.12 }}
               className={`relative rounded-2xl p-8 sm:p-10 flex flex-col h-full justify-between transition-all duration-300 ${
                 plan.isPopular
-                  ? 'bg-[#112240] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(212,175,55,0.15)] md:-translate-y-4 md:py-12 z-20'
+                  ? 'bg-[#112240] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(212,175,55,0.15)] md:relative md:-top-4 md:py-12 z-20'
                   : 'bg-[#112240]/80 border border-white/10 hover:border-[#D4AF37]/50 shadow-xl z-10'
               }`}
             >
@@ -165,7 +171,7 @@ export default function Pricing() {
         </div>
 
         {/* Dedicated CTA to Service Catalogue & Interactive Cost Calculator */}
-        <div className="mt-16 rounded-3xl bg-gradient-to-r from-[#112240] via-[#152747] to-[#112240] border border-[#D4AF37]/30 p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.36 }} className="mt-12 rounded-3xl bg-gradient-to-r from-[#112240] via-[#152747] to-[#112240] border border-[#D4AF37]/30 p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="max-w-2xl text-center md:text-left">
@@ -193,10 +199,10 @@ export default function Pricing() {
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
-        </div>
+        </motion.div>
 
         {/* Custom enterprise note */}
-        <div className="mt-16 text-center">
+        <div className="mt-8 text-center">
           <p className="text-sm text-gray-400">
             Need a custom setup or have questions about which plan fits?{' '}
             <a

@@ -1325,7 +1325,7 @@ export default function ServicesPricing() {
                       </p>
                     </div>
                   ) : (
-                    <div className="max-h-56 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
+                    <div data-lenis-prevent className="max-h-56 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
                       {calculations.selectedList.map((item, idx) => (
                         <div
                           key={idx}
@@ -1755,7 +1755,7 @@ export default function ServicesPricing() {
               </div>
 
               {/* Scrollable Content */}
-              <div className="overflow-y-auto p-5 space-y-5 flex-1">
+              <div data-lenis-prevent className="overflow-y-auto p-5 space-y-5 flex-1">
                 {/* 3 Core Figures */}
                 <div className="space-y-2.5">
                   <div className="bg-[#0A192F] p-3 rounded-xl border border-white/5 flex items-center justify-between text-xs">

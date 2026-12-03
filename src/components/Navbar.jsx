@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
+import { useLenis } from 'lenis/react';
 
 const NAV_WHATSAPP_URL =
   'https://wa.me/254758850766?text=' +
@@ -12,6 +13,19 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (!lenis) return;
+    if (mobileMenuOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+    return () => {
+      lenis.start();
+    };
+  }, [mobileMenuOpen, lenis]);
 
   useEffect(() => {
     const handleScroll = () => {

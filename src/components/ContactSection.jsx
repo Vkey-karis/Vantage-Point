@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Send, MessageCircle, CheckCircle2, AlertCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../config/siteConfig';
+import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 export default function ContactSection() {
+  const hydrated = useHydrated();
+  const prefersReducedMotion = useReducedMotion();
+  const initial = hydrated ? (prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }) : false;
   const [formData, setFormData] = useState({
     name: '',
     contact: '',
@@ -58,7 +62,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative bg-[#0A192F] text-white py-24 sm:py-28 border-b border-white/5 overflow-hidden"
+      className="relative bg-[#0A192F] text-white py-14 sm:py-16 border-b border-white/5 overflow-hidden"
     >
       <div className="max-w-3xl mx-auto px-6 sm:px-8 relative z-10">
         <div className="text-center mb-12">
@@ -80,10 +84,10 @@ export default function ContactSection() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={VIEWPORT_CONFIG}
+          transition={REVEAL_TRANSITION}
           className="rounded-3xl bg-[#112240] border border-white/10 p-6 sm:p-10 shadow-2xl"
         >
           {status === 'sent' ? (
@@ -128,12 +132,14 @@ export default function ContactSection() {
                 </label>
                 <input
                   id="contact-name"
+                  name="name"
                   type="text"
                   required
+                  autoComplete="name"
                   placeholder="e.g. Mary Wanjiku"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 min-h-[44px] rounded-xl bg-[#0A192F] border border-white/10 text-white placeholder-gray-400 focus:border-[#D4AF37] text-sm transition-colors"
+                  className="w-full px-4 py-3 min-h-[44px] rounded-xl bg-[#0A192F] border border-white/10 text-white placeholder-gray-400 focus:border-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/60 text-sm transition-colors"
                 />
               </div>
 
