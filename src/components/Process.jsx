@@ -1,13 +1,12 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Compass, Palette, Rocket } from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
-import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 export default function Process() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
-  const initial = getRevealInitial(hydrated, prefersReducedMotion);
+
   const steps = [
     {
       step: '01',
@@ -35,10 +34,16 @@ export default function Process() {
     },
   ];
 
+  const hiddenInitial = hydrated
+    ? prefersReducedMotion
+      ? { opacity: 0 }
+      : { opacity: 0, y: 24 }
+    : false;
+
   return (
-    <section id="process" className="relative bg-[#0A192F] text-white py-14 sm:py-16 border-b border-white/5 overflow-hidden">
+    <section id="process" className="relative bg-[#0A192F] text-white py-12 sm:py-16 border-b border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={REVEAL_TRANSITION} className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 mb-4 justify-center">
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -51,29 +56,38 @@ export default function Process() {
             How I take your website from idea to launch.
           </h2>
 
-          <p className="mt-4 text-gray-400 font-sans text-base sm:text-lg">
+          <p className="mt-4 text-gray-300 font-sans text-base sm:text-lg">
             A simple three-step process to get your business online fast and bring in customers.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {steps.map((item, idx) => {
             const Icon = item.icon;
+            const cardDelay = prefersReducedMotion ? 0 : idx * 0.15;
+            const numberDelay = prefersReducedMotion ? 0 : idx * 0.15 + 0.15;
+
             return (
               <motion.div
                 key={item.step}
-                initial={initial}
+                initial={hiddenInitial}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
-                transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : idx * 0.15 }}
-                className="relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl group"
+                transition={{ ...REVEAL_TRANSITION, delay: cardDelay }}
+                className="relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-colors duration-300 shadow-xl group"
               >
                 {/* Step indicator */}
                 <div className="flex items-center justify-between mb-8">
                   <div className="w-12 h-12 rounded-xl bg-[#0A192F] border border-white/10 flex items-center justify-center text-[#D4AF37] group-hover:border-[#D4AF37]/50 transition-colors">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <motion.span initial={initial} whileInView={{ opacity: 1 }} viewport={VIEWPORT_CONFIG} transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : idx * 0.15 + 0.15 }} className="font-serif text-3xl font-bold text-white/20 group-hover:text-[#D4AF37]/60 transition-colors">
+                  <motion.span
+                    initial={hydrated ? { opacity: 0 } : false}
+                    whileInView={{ opacity: 1 }}
+                    viewport={VIEWPORT_CONFIG}
+                    transition={{ duration: 0.4, ease: 'easeOut', delay: numberDelay }}
+                    className="font-serif text-3xl font-bold text-white/25 group-hover:text-[#D4AF37]/60 transition-colors"
+                  >
                     {item.step}
                   </motion.span>
                 </div>

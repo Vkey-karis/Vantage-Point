@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Check, Sparkles, ArrowRight, Calculator, MessageCircle } from 'lucide-react';
-import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useCanHover } from '../lib/motionConfig';
+import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
+import FestiveOffer, { FestiveStickyBar } from './FestiveOffer';
 
 const WHATSAPP_PHONE = '254758850766';
 
@@ -14,8 +15,30 @@ function getPlanWhatsAppUrl(planName, price) {
 export default function Pricing() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
-  const canHover = useCanHover();
-  const initial = getRevealInitial(hydrated, prefersReducedMotion);
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { amount: 0.12 });
+
+  const [isMobilePopupOpen, setIsMobilePopupOpen] = useState(false);
+  const [hasClosedMobile, setHasClosedMobile] = useState(false);
+  const [isDesktopDismissed, setIsDesktopDismissed] = useState(false);
+
+  // Open mobile popup once when scrolling into Pricing section (until closed)
+  useEffect(() => {
+    if (isInView && !hasClosedMobile) {
+      setIsMobilePopupOpen(true);
+    }
+  }, [isInView, hasClosedMobile]);
+
+  const handleCloseMobile = () => {
+    setIsMobilePopupOpen(false);
+    setHasClosedMobile(true);
+  };
+
+  const handleReopenMobile = () => {
+    setHasClosedMobile(false);
+    setIsMobilePopupOpen(true);
+  };
+
   const plans = [
     {
       name: 'Starter',
@@ -69,14 +92,27 @@ export default function Pricing() {
     },
   ];
 
+  const hiddenInitial = hydrated
+    ? prefersReducedMotion
+      ? { opacity: 0 }
+      : { opacity: 0, y: 24 }
+    : false;
+
   return (
-    <section id="pricing" className="relative bg-[#0A192F] text-white py-14 sm:py-16 overflow-hidden">
+    <section
+      id="pricing"
+      ref={sectionRef}
+      className="relative bg-[#0A192F] text-white py-12 sm:py-16 overflow-x-clip"
+    >
       {/* Decorative ambient background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/5 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        {/* Mobile Sticky Bar: appears at top of Pricing section once popup is closed */}
+        <FestiveStickyBar visible={hasClosedMobile} onReopen={handleReopenMobile} />
+
         {/* Section Header */}
-        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={REVEAL_TRANSITION} className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 mb-4 justify-center">
             <span className="w-5 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -89,25 +125,23 @@ export default function Pricing() {
             Choose your growth plan.
           </h2>
 
-          <p className="mt-4 text-gray-400 font-sans text-base sm:text-lg">
+          <p className="mt-4 text-gray-300 font-sans text-base sm:text-lg">
             Clear, fixed packages with no hidden fees.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Pricing Cards Grid - items-stretch guarantees equal column stretch */}
+        {/* Pricing Cards Grid - 0.12s stagger; Most Popular stays visually emphasized without extra animation */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch pt-6">
           {plans.map((plan, idx) => (
             <motion.div
               key={plan.name}
-              initial={initial}
+              initial={hiddenInitial}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : idx * 0.12 }}
-              whileHover={canHover && !prefersReducedMotion ? { y: plan.isPopular ? -8 : -4 } : undefined}
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-              className={`relative rounded-2xl p-8 sm:p-10 flex flex-col h-full justify-between transition-all duration-300 ${
+              className={`relative rounded-2xl p-8 sm:p-10 flex flex-col h-full justify-between transition-colors duration-300 ${
                 plan.isPopular
-                  ? 'bg-[#112240] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(212,175,55,0.15)] md:relative md:-top-4 md:py-12 z-20'
+                  ? 'bg-[#112240] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(212,175,55,0.15)] md:-translate-y-4 md:py-12 z-20'
                   : 'bg-[#112240]/80 border border-white/10 hover:border-[#D4AF37]/50 shadow-xl z-10'
               }`}
             >
@@ -119,9 +153,8 @@ export default function Pricing() {
                 </div>
               )}
 
-              {/* Card Body (Flex-1 ensures it grows so bottom button aligns to absolute bottom) */}
+              {/* Card Body */}
               <div className="flex-1 flex flex-col">
-                {/* Plan Header */}
                 <div className="flex justify-between items-baseline mb-4">
                   <h3 className="font-serif text-2xl font-bold text-white">{plan.name}</h3>
                   <div className="text-right">
@@ -131,7 +164,7 @@ export default function Pricing() {
                   </div>
                 </div>
 
-                <p className="text-gray-400 text-sm leading-relaxed mb-8 min-h-[44px]">
+                <p className="text-gray-300 text-sm leading-relaxed mb-8 min-h-[44px]">
                   {plan.tagline}
                 </p>
 
@@ -142,8 +175,8 @@ export default function Pricing() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-gray-400 block mb-3">
                     WHAT&apos;S INCLUDED:
                   </span>
-                  {plan.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-3">
+                  {plan.features.map((feature, fIdx) => (
+                    <div key={fIdx} className="flex items-start gap-3">
                       <div className="w-5 h-5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3 h-3 text-[#D4AF37] stroke-[2.5]" />
                       </div>
@@ -153,15 +186,13 @@ export default function Pricing() {
                 </div>
               </div>
 
-              {/* Action Button: mt-auto guarantees it is stuck to the absolute bottom */}
+              {/* Action Button */}
               <div className="mt-auto pt-6 border-t border-white/5 w-full">
-                <motion.a
+                <a
                   href={getPlanWhatsAppUrl(plan.name, plan.price)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={canHover && !prefersReducedMotion ? { scale: 1.03 } : undefined}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-                  className={`w-full group py-4 px-6 rounded-xl font-sans text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 transition-all duration-300 shadow-md ${
+                  className={`w-full group py-4 px-6 min-h-[48px] rounded-xl font-sans text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 transition-all duration-300 shadow-md ${
                     plan.isPopular
                       ? 'bg-[#D4AF37] text-[#0A192F] hover:bg-[#c49f2c] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]'
                       : 'bg-[#0A192F] text-white border border-white/10 hover:border-[#D4AF37] hover:bg-[#0f2142]'
@@ -169,16 +200,22 @@ export default function Pricing() {
                 >
                   <MessageCircle className={`w-4 h-4 ${plan.isPopular ? 'text-[#0A192F]' : 'text-[#25D366]'}`} />
                   <span>{plan.buttonText}</span>
-                </motion.a>
+                </a>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Dedicated CTA to Service Catalogue & Interactive Cost Calculator */}
-        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.36 }} className="mt-12 rounded-3xl bg-gradient-to-r from-[#112240] via-[#152747] to-[#112240] border border-[#D4AF37]/30 p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+        {/* Dedicated CTA Banner to Service Catalogue & Calculator (fades up after cards) */}
+        <motion.div
+          initial={hiddenInitial}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_CONFIG}
+          transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.36 }}
+          className="mt-10 rounded-3xl bg-gradient-to-r from-[#112240] via-[#152747] to-[#112240] border border-[#D4AF37]/30 p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8"
+        >
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
-          
+
           <div className="max-w-2xl text-center md:text-left">
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="w-4 h-[1.5px] bg-[#D4AF37]" />
@@ -197,7 +234,7 @@ export default function Pricing() {
           <div className="shrink-0 w-full md:w-auto">
             <Link
               to="/services-pricing"
-              className="w-full md:w-auto group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#D4AF37] text-[#0A192F] font-sans text-xs uppercase tracking-widest font-bold hover:bg-[#c49f2c] transition-all duration-300 shadow-xl shadow-[#D4AF37]/20 hover:scale-105 active:scale-95"
+              className="w-full md:w-auto group inline-flex items-center justify-center gap-3 px-8 py-4 min-h-[48px] rounded-xl bg-[#D4AF37] text-[#0A192F] font-sans text-xs uppercase tracking-widest font-bold hover:bg-[#c49f2c] transition-all duration-300 shadow-xl shadow-[#D4AF37]/20 hover:scale-105 active:scale-95"
             >
               <Calculator className="w-4 h-4 text-[#0A192F]" />
               <span>Full Catalogue &amp; Price Calculator</span>
@@ -206,8 +243,8 @@ export default function Pricing() {
           </div>
         </motion.div>
 
-        {/* Custom enterprise note */}
-        <div className="mt-8 text-center">
+        {/* Custom note */}
+        <div className="mt-10 text-center">
           <p className="text-sm text-gray-400">
             Need a custom setup or have questions about which plan fits?{' '}
             <a
@@ -221,6 +258,17 @@ export default function Pricing() {
           </p>
         </div>
       </div>
+
+      {/* Festive Season Offer Popup (Mobile) & Floating Bubble (Desktop) */}
+      <FestiveOffer
+        isInView={isInView}
+        isPopupOpen={isMobilePopupOpen}
+        hasClosedMobile={hasClosedMobile}
+        isDesktopDismissed={isDesktopDismissed}
+        onCloseMobile={handleCloseMobile}
+        onCloseDesktop={() => setIsDesktopDismissed(true)}
+        onReopenDesktop={() => setIsDesktopDismissed(false)}
+      />
     </section>
   );
 }

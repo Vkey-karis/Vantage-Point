@@ -1,22 +1,29 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Monitor, Search, TrendingUp, Sparkles, ArrowUpRight, Code, Zap, BarChart3, Layers, Target } from 'lucide-react';
-import { getRevealInitial, REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated, useCanHover } from '../lib/motionConfig';
+import { REVEAL_TRANSITION, VIEWPORT_CONFIG, useHydrated } from '../lib/motionConfig';
 
 export default function Services() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
-  const canHover = useCanHover();
-  const initial = getRevealInitial(hydrated, prefersReducedMotion);
+
+  const hiddenInitial = hydrated
+    ? prefersReducedMotion
+      ? { opacity: 0 }
+      : { opacity: 0, y: 24 }
+    : false;
+
+  const hoverEffect = prefersReducedMotion ? undefined : { y: -4 };
+
   return (
-    <section id="services" className="relative bg-[#0A192F] text-white py-14 sm:py-16 overflow-hidden">
+    <section id="services" className="relative bg-[#0A192F] text-white py-12 sm:py-16 overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-[#112240]/40 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
-        <motion.div initial={initial} whileInView={{ opacity: 1, y: 0 }} viewport={VIEWPORT_CONFIG} transition={REVEAL_TRANSITION} className="max-w-2xl mb-10 sm:mb-12">
+        <div className="max-w-2xl mb-10 lg:mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-6 h-[1.5px] bg-[#D4AF37]" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">
@@ -28,23 +35,22 @@ export default function Services() {
             Digital solutions designed for growth.
           </h2>
 
-          <p className="mt-5 text-gray-400 font-sans text-base sm:text-lg leading-relaxed">
+          <p className="mt-4 text-gray-300 font-sans text-base sm:text-lg leading-relaxed">
             I combine clean web design with practical Google SEO and marketing to build websites
             that don&apos;t just look good—they bring in real customer inquiries.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Bento Box Grid: Perfectly Symmetrical 6-Column Layout */}
+        {/* Bento Box Grid: Flagship reveals first, then 3 smaller cards with 0.1s stagger */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
-          {/* Top Row - Card 1: Website Design & Development (md:col-span-4 / 2/3 width) */}
+          {/* Card 1: Flagship (reveals first, delay 0) */}
           <motion.div
-            initial={initial}
+            initial={hiddenInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={REVEAL_TRANSITION}
-            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-            className="md:col-span-4 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
+            whileHover={hoverEffect}
+            className="md:col-span-4 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-colors duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#D4AF37]/10 rounded-full blur-2xl group-hover:bg-[#D4AF37]/20 transition-all duration-500 pointer-events-none" />
 
@@ -91,15 +97,14 @@ export default function Services() {
             </div>
           </motion.div>
 
-          {/* Top Row - Card 2: SEO & Visibility (md:col-span-2 / 1/3 width) */}
+          {/* Card 2: SEO & Visibility (stagger 0.1s) */}
           <motion.div
-            initial={initial}
+            initial={hiddenInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.1 }}
-            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-            className="md:col-span-2 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
+            whileHover={hoverEffect}
+            className="md:col-span-2 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-colors duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-44 h-44 bg-[#D4AF37]/5 rounded-full blur-2xl group-hover:bg-[#D4AF37]/15 transition-all duration-500 pointer-events-none" />
 
@@ -117,15 +122,15 @@ export default function Services() {
               </p>
 
               <div className="space-y-2 mb-6">
-                <div className="text-xs text-gray-400 flex items-center gap-2">
+                <div className="text-xs text-gray-300 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                   <span>Fast load times, tested with Lighthouse</span>
                 </div>
-                <div className="text-xs text-gray-400 flex items-center gap-2">
+                <div className="text-xs text-gray-300 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                   <span>Clear Service &amp; Blog Pages</span>
                 </div>
-                <div className="text-xs text-gray-400 flex items-center gap-2">
+                <div className="text-xs text-gray-300 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                   <span>Google Maps &amp; Local Search</span>
                 </div>
@@ -138,15 +143,14 @@ export default function Services() {
             </div>
           </motion.div>
 
-          {/* Bottom Row - Card 3: Digital Advertising (md:col-span-3 / Exactly 1/2 width) */}
+          {/* Card 3: Digital Advertising (stagger 0.2s) */}
           <motion.div
-            initial={initial}
+            initial={hiddenInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.2 }}
-            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-            className="md:col-span-3 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
+            whileHover={hoverEffect}
+            className="md:col-span-3 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-colors duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-44 h-44 bg-[#D4AF37]/5 rounded-full blur-2xl group-hover:bg-[#D4AF37]/15 transition-all duration-500 pointer-events-none" />
 
@@ -184,15 +188,14 @@ export default function Services() {
             </div>
           </motion.div>
 
-          {/* Bottom Row - Card 4: Brand Strategy & Editorial Identity (md:col-span-3 / Exactly 1/2 width) */}
+          {/* Card 4: Brand Strategy & Identity (stagger 0.3s) */}
           <motion.div
-            initial={initial}
+            initial={hiddenInitial}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ ...REVEAL_TRANSITION, delay: prefersReducedMotion ? 0 : 0.3 }}
-            whileHover={canHover && !prefersReducedMotion ? { y: -4 } : undefined}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-            className="md:col-span-3 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
+            whileHover={hoverEffect}
+            className="md:col-span-3 group relative p-8 sm:p-10 rounded-2xl bg-[#112240] border border-white/10 hover:border-[#D4AF37] transition-colors duration-300 shadow-xl overflow-hidden flex flex-col justify-between"
           >
             <div className="absolute -top-24 -right-24 w-44 h-44 bg-[#D4AF37]/5 rounded-full blur-2xl group-hover:bg-[#D4AF37]/15 transition-all duration-500 pointer-events-none" />
 
